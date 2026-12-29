@@ -1,0 +1,3495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BIO-LAB: VIRUS! · Casino VIP Lounge Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-light: #f9e08b;
+      --gold-main: #e5be53;
+      --gold-deep: #b88928;
+      --felt-center: #0c3b2e;
+      --felt-mid: #07261e;
+      --felt-edge: #03110e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--felt-edge);
+      background-image:
+        radial-gradient(ellipse 85% 65% at 50% 34%, rgba(245, 208, 97, 0.13) 0%, transparent 55%),
+        radial-gradient(ellipse 90% 80% at 50% 42%, var(--felt-center) 0%, var(--felt-mid) 52%, var(--felt-edge) 100%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 4px);
+      color: #f8fafc;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .font-luxe { font-family: 'Cinzel', Georgia, serif; }
+
+    /* Marco interior dorado tipo mesa VIP */
+    .casino-felt-frame {
+      position: fixed;
+      inset: 10px;
+      border: 1px solid rgba(229, 190, 83, 0.22);
+      border-radius: 26px;
+      pointer-events: none;
+      z-index: 1;
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.65);
+    }
+    .casino-felt-frame::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(245, 208, 97, 0.14);
+      border-radius: 22px;
+    }
+
+    /* Luces bokeh doradas flotando lentamente */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(249, 224, 139, 0.24) 0%, rgba(212, 175, 55, 0.06) 55%, transparent 72%);
+      filter: blur(2px);
+      animation: floatBokeh linear infinite;
+    }
+    @keyframes floatBokeh {
+      0% { transform: translate3d(0, 0, 0) scale(0.95); opacity: 0.25; }
+      50% { transform: translate3d(24px, -36px, 0) scale(1.12); opacity: 0.6; }
+      100% { transform: translate3d(0, 0, 0) scale(0.95); opacity: 0.25; }
+    }
+
+    /* Paneles Glassmorphism VIP */
+    .glass-luxe {
+      background: linear-gradient(160deg, rgba(9, 23, 20, 0.84) 0%, rgba(4, 12, 11, 0.90) 100%);
+      border: 1px solid rgba(229, 190, 83, 0.26);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(249, 224, 139, 0.14);
+    }
+    .gold-text {
+      background: linear-gradient(120deg, #fff3c4 0%, #f5d061 38%, #d4af37 68%, #fff1b8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f9e08b 0%, #d4af37 55%, #b58622 100%);
+      color: #0b1310;
+      box-shadow: 0 10px 24px -6px rgba(212, 175, 55, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .btn-gold:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    /* Mini ecualizador animado para música Jazz */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 14px;
+    }
+    .eq-bar {
+      width: 3px;
+      background: #f5d061;
+      border-radius: 2px;
+      height: 3px;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.9s ease-in-out infinite alternate; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.65s ease-in-out 0.15s infinite alternate; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out 0.3s infinite alternate; }
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    /* ==================== ESTILOS DE CARTAS PREMIUM ==================== */
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 1.05rem;
+      border-width: 2px;
+      border-style: solid;
+      overflow: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.22s ease, opacity 0.2s ease;
+      transform-style: preserve-3d;
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 245, 200, 0.22);
+    }
+    /* Reflejo/shimmer sutil al pasar el cursor */
+    .game-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 25%, rgba(255, 245, 205, 0.16) 48%, transparent 72%);
+      transform: translateX(-130%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .hand-card:hover::before, .hand-card.selected::before {
+      transform: translateX(130%);
+    }
+
+    .hand-card-size {
+      width: 108px;
+      min-width: 108px;
+      height: 166px;
+    }
+    @media (min-width: 640px) {
+      .hand-card-size {
+        width: 126px;
+        min-width: 126px;
+        height: 186px;
+      }
+    }
+    .hand-card:hover { transform: translateY(-9px); }
+    .hand-card.selected {
+      transform: translateY(-18px) scale(1.06);
+      box-shadow: 0 22px 38px -8px rgba(245, 208, 97, 0.52), 0 0 0 2.5px #f5d061;
+      z-index: 25;
+    }
+    .hand-card.discard-selected {
+      transform: translateY(-11px) rotate(-2deg);
+      box-shadow: 0 16px 30px -6px rgba(244, 63, 94, 0.65), 0 0 0 2.5px #fb7185;
+    }
+
+    .card-art-frame {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+      position: relative;
+    }
+    .card-action-box {
+      background: linear-gradient(180deg, rgba(4, 11, 16, 0.88) 0%, rgba(3, 8, 12, 0.96) 100%);
+      border-top: 1px solid rgba(245, 208, 97, 0.24);
+      padding: 5px 7px 6px;
+      text-align: left;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Paletas de marco por color/tipo (Luxe) */
+    .card-red       { background: linear-gradient(155deg, #5c1026 0%, #240610 100%); border-color: rgba(251, 113, 133, 0.82); }
+    .card-blue      { background: linear-gradient(155deg, #0c3566 0%, #061731 100%); border-color: rgba(56, 189, 248, 0.82); }
+    .card-yellow    { background: linear-gradient(155deg, #594007 0%, #261903 100%); border-color: rgba(250, 204, 21, 0.85); }
+    .card-green     { background: linear-gradient(155deg, #0a4d34 0%, #042217 100%); border-color: rgba(52, 211, 153, 0.82); }
+    .card-multi     { background: linear-gradient(145deg, #4e1650 0%, #163663 48%, #0d4a37 100%); border-color: rgba(245, 208, 97, 0.88); }
+    .card-bionic    { background: linear-gradient(155deg, #334155 0%, #1e293b 52%, #0f172a 100%); border-color: rgba(203, 213, 225, 0.9); box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.22); }
+    .card-treatment { background: linear-gradient(155deg, #401670 0%, #190930 100%); border-color: rgba(216, 180, 254, 0.85); }
+    .card-evo-treat { background: linear-gradient(155deg, #0d3e57 0%, #1d1447 100%); border-color: rgba(103, 232, 249, 0.85); }
+    .card-halloween { background: linear-gradient(155deg, #5e1d08 0%, #26091c 100%); border-color: rgba(251, 146, 60, 0.88); }
+
+    .immune-aura {
+      box-shadow: 0 0 0 2px rgba(245, 208, 97, 0.98), 0 0 22px rgba(245, 208, 97, 0.5);
+    }
+    .shield-aura {
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.95), 0 0 18px rgba(34, 211, 238, 0.45);
+    }
+
+    /* ==================== ANIMACIONES DE MESA Y FX ==================== */
+    @keyframes targetPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #f5d061, 0 0 18px rgba(245, 208, 97, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 4px #fef08a, 0 0 28px rgba(245, 208, 97, 0.92); transform: scale(1.03); }
+    }
+    .valid-target {
+      animation: targetPulse 1.25s infinite ease-in-out;
+      cursor: pointer !important;
+      position: relative;
+      z-index: 15;
+    }
+
+    @keyframes virusPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+    .virus-badge-pulse { animation: virusPulse 1.25s infinite ease-in-out; }
+
+    @keyframes organBounceIn {
+      0% { transform: scale(0.55); opacity: 0.2; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .fx-bounce { animation: organBounceIn 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes impactShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-7px) rotate(-3deg); }
+      40% { transform: translateX(7px) rotate(3deg); }
+      60% { transform: translateX(-5px) rotate(-2deg); }
+      80% { transform: translateX(5px) rotate(2deg); }
+    }
+    .fx-shake { animation: impactShake 0.45s ease-in-out; }
+
+    @keyframes healWave {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.95); }
+      100% { box-shadow: 0 0 0 24px rgba(52, 211, 153, 0); }
+    }
+    .fx-heal { animation: healWave 0.65s ease-out; }
+
+    @keyframes immuneFlash {
+      0% { box-shadow: 0 0 0 0 rgba(245, 208, 97, 1), inset 0 0 22px rgba(245, 208, 97, 0.85); }
+      100% { box-shadow: 0 0 0 28px rgba(245, 208, 97, 0), inset 0 0 0 rgba(245, 208, 97, 0); }
+    }
+    .fx-immune { animation: immuneFlash 0.78s ease-out; }
+
+    @keyframes pileBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+    .fx-pile-bump { animation: pileBump 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes floatEmoji {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      20% { transform: translateY(-16px) scale(1.18); opacity: 1; }
+      80% { transform: translateY(-54px) scale(1); opacity: 1; }
+      100% { transform: translateY(-80px) scale(0.9); opacity: 0; }
+    }
+    .floating-reaction {
+      animation: floatEmoji 2.2s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes particleBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
+    }
+    .fx-particle {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 10000;
+      animation: particleBurst 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Capa de animaciones de cartas voladoras */
+    #fx-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 1100px;
+    }
+    .flying-card {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 1.05rem;
+      border-width: 2px;
+      border-style: solid;
+      box-shadow: 0 26px 52px -10px rgba(0, 0, 0, 0.9), 0 0 26px rgba(245, 208, 97, 0.28);
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ==================== ANIMACIÓN FINAL LENTA Y CINEMATOGRÁFICA ==================== */
+    #victory-modal {
+      transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+    }
+    #victory-modal.vic-visible {
+      opacity: 1;
+    }
+    @keyframes spinRaysSlow {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .victory-rays {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 170vmax;
+      height: 170vmax;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(245, 208, 97, 0.11) 0deg 10deg,
+        transparent 10deg 24deg
+      );
+      animation: spinRaysSlow 42s linear infinite;
+      pointer-events: none;
+      mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 12%, transparent 64%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.95) 12%, transparent 64%);
+    }
+    .vic-stage {
+      opacity: 0;
+      transform: translateY(22px) scale(0.92);
+      transition: opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1), transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vic-stage.vic-show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .vic-organ-card {
+      opacity: 0;
+      transform: translateY(24px) scale(0.82);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vic-organ-card.vic-show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    @keyframes goldSweep {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .victory-shimmer-text {
+      background: linear-gradient(110deg, #b88928 10%, #fff6d1 35%, #f5d061 50%, #fff6d1 65%, #b88928 90%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldSweep 5.5s linear infinite;
+    }
+
+    /* Slider de volumen dorado */
+    input[type="range"].gold-slider {
+      accent-color: #e5be53;
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(6, 20, 16, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.38); border-radius: 999px; }
+  </style>
+</head>
+<body class="flex flex-col select-none relative">
+
+  <!-- ==================== MARCO DE TAPETE Y BOKEH DORADO ==================== -->
+  <div class="casino-felt-frame"></div>
+  <div class="bokeh-layer" aria-hidden="true">
+    <div class="bokeh-orb" style="width:180px;height:180px;top:8%;left:6%;animation-duration:18s;"></div>
+    <div class="bokeh-orb" style="width:120px;height:120px;top:70%;left:14%;animation-duration:22s;animation-delay:-5s;"></div>
+    <div class="bokeh-orb" style="width:220px;height:220px;top:14%;right:8%;animation-duration:25s;animation-delay:-9s;"></div>
+    <div class="bokeh-orb" style="width:140px;height:140px;bottom:10%;right:18%;animation-duration:20s;animation-delay:-3s;"></div>
+  </div>
+
+  <!-- ==================== CAPA DE ANIMACIONES VOLADORAS ==================== -->
+  <div id="fx-layer"></div>
+
+  <!-- ==================== TOAST / NOTIFICACIONES ==================== -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[9990] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- ==================== REACCIONES FLOTANTES ==================== -->
+  <div id="reaction-overlay" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
+
+  <!-- ==================== PANTALLA 1: LOBBY PRINCIPAL ==================== -->
+  <main id="screen-lobby" class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-5xl">
+      <!-- Barra superior de Audio Jazz en Lobby -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-luxe text-amber-200 text-xs font-semibold">
+          <span id="cloud-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="cloud-status-text">Conectando laboratorio VIP...</span>
+          <button id="btn-retry-cloud" class="hidden ml-1 px-2 py-0.5 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/40 text-amber-100 text-[11px] font-bold transition">↻ Reintentar</button>
+        </div>
+
+        <div class="flex items-center gap-2 glass-luxe rounded-full px-3 py-1.5">
+          <button id="btn-jazz-lobby" class="flex items-center gap-2 text-xs font-bold text-amber-200 hover:text-amber-100 transition" title="Música Jazz de Casino">
+            <span id="eq-lobby" class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+            <span id="jazz-label-lobby">Jazz Lounge</span>
+          </button>
+          <input id="jazz-vol-lobby" type="range" min="0" max="100" value="42" class="gold-slider w-16 sm:w-20 h-1.5" title="Volumen Música Jazz" />
+          <div class="w-px h-4 bg-amber-500/25"></div>
+          <button id="btn-sfx-lobby" class="text-xs font-bold text-emerald-200 hover:text-white transition px-1" title="Efectos de sonido">🔊 SFX</button>
+        </div>
+      </div>
+
+      <!-- Cabecera Luxe -->
+      <div class="text-center mb-6 sm:mb-7">
+        <div class="text-[11px] font-bold uppercase tracking-[0.28em] text-amber-300/80 mb-1.5">✦ Casino VIP Lounge & Bio-Lab ✦</div>
+        <h1 class="font-luxe text-3xl sm:text-5xl font-black tracking-wider gold-text drop-shadow-lg">
+          BIO-LAB: VIRUS!
+        </h1>
+        <p class="text-emerald-100/75 text-xs sm:text-base mt-2 max-w-2xl mx-auto">
+          Mazo exacto de <b class="text-amber-200">101 cartas</b> (Base 68 + Evolución 2: 33) + <b class="text-orange-300">12 Halloween</b> opcionales. Ilustraciones SVG en cada carta, música Jazz Lounge y mesa VIP.
+        </p>
+      </div>
+
+      <!-- Apodo + Desglose de Mazos -->
+      <div class="glass-luxe rounded-2xl p-4 sm:p-5 mb-5">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-end">
+          <div class="flex-1">
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-1.5">Tu nombre en la mesa VIP</label>
+            <input id="player-name-input" type="text" maxlength="16" placeholder="Ej. Dr. Mateo, Ana, Profe..."
+              class="w-full bg-black/50 border border-amber-500/30 rounded-xl px-4 py-3 text-white font-semibold focus:outline-none focus:border-amber-400 transition" />
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-open-deck-viewer-lobby" class="flex-1 md:flex-none px-4 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs sm:text-sm font-bold text-amber-200 transition flex items-center justify-center gap-2">
+              🃏 Mazo / Reglas (<span id="lobby-total-cards-pill">101</span>)
+            </button>
+          </div>
+        </div>
+        <!-- Desglose en vivo -->
+        <div class="mt-3 pt-3 border-t border-amber-500/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-bold">Base: 68</span>
+            <span id="lobby-badge-evo" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 font-bold">Evolución 2: +33</span>
+            <span id="lobby-badge-hal" class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-400/30 text-orange-200 font-bold opacity-35">Halloween: +12</span>
+          </div>
+          <div class="font-extrabold text-amber-100">Total activo: <span id="lobby-total-cards-text" class="text-amber-300">101 cartas</span></div>
+        </div>
+      </div>
+
+      <!-- Dos modos de juego -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- MODO 1: SALA PRIVADA ONLINE -->
+        <section class="glass-luxe rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-bold">ONLINE EN VIVO</span>
+              <span class="text-xs text-amber-200/70">2 a 6 amigos</span>
+            </div>
+            <h2 class="font-luxe text-xl font-bold text-amber-100 mb-1">Sala Privada de Amigos</h2>
+            <p class="text-xs text-emerald-100/70 mb-4">Crea una mesa cerrada con código único y PIN opcional para jugar en tiempo real.</p>
+
+            <!-- Crear Sala -->
+            <div class="bg-black/40 border border-amber-500/20 rounded-xl p-3.5 mb-3">
+              <div class="text-xs font-bold text-amber-200/90 mb-2">Crear nueva sala cerrada</div>
+              <div class="flex gap-2">
+                <input id="create-pin-input" type="text" maxlength="6" placeholder="PIN opcional (ej. 1234)"
+                  class="flex-1 bg-black/60 border border-emerald-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" />
+                <button id="btn-create-room" class="btn-gold px-4 py-2 rounded-lg font-extrabold text-sm transition whitespace-nowrap">
+                  + Crear Sala
+                </button>
+              </div>
+            </div>
+
+            <!-- Unirse a Sala -->
+            <div class="bg-black/40 border border-amber-500/20 rounded-xl p-3.5">
+              <div class="text-xs font-bold text-amber-200/90 mb-2">Unirse con código</div>
+              <div class="grid grid-cols-2 gap-2 mb-2">
+                <input id="join-code-input" type="text" maxlength="8" placeholder="Código (LAB-482)"
+                  class="bg-black/60 border border-emerald-800 rounded-lg px-3 py-2 text-sm uppercase font-mono text-white focus:outline-none focus:border-amber-400" />
+                <input id="join-pin-input" type="text" maxlength="6" placeholder="PIN (si tiene)"
+                  class="bg-black/60 border border-emerald-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <button id="btn-join-room" class="w-full py-2.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-100 font-bold text-sm transition">
+                Entrar a la Sala
+              </button>
+            </div>
+          </div>
+          <p id="online-unavailable-note" class="hidden mt-3 text-xs text-amber-200 bg-amber-500/10 border border-amber-400/30 rounded-lg p-2.5">
+            Modo nube sin credenciales configuradas aún. Puedes jugar ahora mismo en <b>Práctica Rápida vs Bots</b>.
+          </p>
+        </section>
+
+        <!-- MODO 2: PRÁCTICA RÁPIDA VS BOTS -->
+        <section class="glass-luxe rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/35 text-amber-200 text-xs font-bold">1 CLIC · MESA VIP</span>
+              <span class="text-xs text-emerald-200/75">Bots inteligentes</span>
+            </div>
+            <h2 class="font-luxe text-xl font-bold text-amber-100 mb-1">Práctica Rápida vs Bots</h2>
+            <p class="text-xs text-emerald-100/70 mb-4">Siéntate al instante en el tapete esmeralda con música Jazz Lounge y animación de victoria.</p>
+
+            <!-- Número de Bots -->
+            <div class="mb-4">
+              <label class="block text-xs font-bold text-amber-200/90 mb-2">Cantidad de Bots rivales</label>
+              <div class="grid grid-cols-3 gap-2" id="bot-count-selector">
+                <button data-bots="1" class="bot-count-btn py-2 rounded-xl border border-emerald-800 bg-black/45 text-sm font-bold text-slate-300 hover:border-amber-400 transition">1 Bot</button>
+                <button data-bots="2" class="bot-count-btn py-2 rounded-xl border border-amber-400 bg-amber-500/20 text-sm font-bold text-amber-200 transition">2 Bots</button>
+                <button data-bots="3" class="bot-count-btn py-2 rounded-xl border border-emerald-800 bg-black/45 text-sm font-bold text-slate-300 hover:border-amber-400 transition">3 Bots</button>
+              </div>
+            </div>
+
+            <!-- Expansiones -->
+            <div class="space-y-2 mb-5">
+              <label class="flex items-center gap-3 p-2.5 rounded-xl bg-black/40 border border-amber-500/20 cursor-pointer hover:border-amber-400/45 transition">
+                <input id="local-exp-evo" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded" />
+                <div class="flex-1">
+                  <div class="text-sm font-bold text-cyan-200">🧬 Evolución 2 (+33 cartas · Total 101)</div>
+                  <div class="text-[11px] text-emerald-100/65">Brazo Mecánico, Virus Nv.2, Med. Nv.2, Traje, Cuarentena, Horas Extras, 2ª Opinión</div>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-2.5 rounded-xl bg-black/40 border border-amber-500/20 cursor-pointer hover:border-orange-400/45 transition">
+                <input id="local-exp-halloween" type="checkbox" class="w-4 h-4 accent-orange-400 rounded" />
+                <div class="flex-1">
+                  <div class="text-sm font-bold text-orange-300">🎃 Halloween (+12 cartas opcional)</div>
+                  <div class="text-[11px] text-emerald-100/65">Truco o Trato, Calabaza Maldita, Pócima de Bruja, Susto ¡Bú!, Resurrección, Fantasma, Vampiro, Noche de Brujas</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button id="btn-start-local" class="btn-gold w-full py-3.5 rounded-xl font-black text-sm tracking-wide transition">
+            ✦ Jugar Ahora en la Mesa VIP ✦
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PANTALLA 2: SALA DE ESPERA (ONLINE) ==================== -->
+  <section id="screen-room-lobby" class="hidden relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl glass-luxe rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-500/20 pb-4 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Mesa Privada VIP</span>
+          <div class="flex items-center gap-2 mt-1">
+            <h2 id="lobby-room-code" class="text-2xl sm:text-3xl font-black font-mono tracking-wider text-white">LAB-000</h2>
+            <span id="lobby-pin-badge" class="hidden px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-bold">🔒 Con PIN</span>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-copy-invite" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 text-xs sm:text-sm font-bold transition">
+            📋 Copiar enlace / código
+          </button>
+          <button id="btn-leave-lobby" class="px-3 py-2 rounded-xl bg-black/50 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 text-xs sm:text-sm font-bold transition">
+            Salir
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista de jugadores -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200/80">Jugadores en la mesa (<span id="lobby-player-count">1</span>/6)</h3>
+          <button id="btn-fill-bots" class="hidden text-xs font-bold text-amber-200 hover:text-white bg-amber-500/15 px-2.5 py-1 rounded-lg border border-amber-400/35 transition">
+            + Rellenar con Bots (hasta 4)
+          </button>
+        </div>
+        <div id="lobby-players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Configuración de expansiones (Anfitrión) -->
+      <div class="bg-black/40 border border-amber-500/20 rounded-xl p-4 mb-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-200">Módulos de Mazo (<span id="online-total-cards">101</span> cartas)</span>
+          <span id="lobby-host-hint" class="text-[11px] text-emerald-100/65">Solo el anfitrión puede cambiar</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-black/50 border border-emerald-900 cursor-pointer">
+            <input id="online-exp-evo" type="checkbox" class="w-4 h-4 accent-amber-400" />
+            <span class="text-xs font-bold text-cyan-200">🧬 Evolución 2 (+33)</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-black/50 border border-emerald-900 cursor-pointer">
+            <input id="online-exp-halloween" type="checkbox" class="w-4 h-4 accent-orange-400" />
+            <span class="text-xs font-bold text-orange-300">🎃 Halloween (+12)</span>
+          </label>
+        </div>
+      </div>
+
+      <button id="btn-start-online-game" class="hidden btn-gold w-full py-3.5 rounded-xl font-black text-base transition">
+        ✦ Iniciar Partida VIP ✦
+      </button>
+      <div id="waiting-host-msg" class="text-center text-sm text-emerald-100/70 py-2">
+        Esperando a que el anfitrión inicie la partida...
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANTALLA 3: MESA DE JUEGO ==================== -->
+  <section id="screen-game" class="hidden relative z-10 flex-1 flex flex-col min-h-[100dvh] max-w-7xl w-full mx-auto">
+    <!-- HUD Superior -->
+    <header class="sticky top-0 z-30 bg-[#041410]/92 backdrop-blur-md border-b border-amber-500/25 px-2.5 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="btn-exit-game" title="Volver al Lobby" class="px-2.5 py-2 rounded-xl bg-black/45 hover:bg-black/70 border border-amber-500/25 text-amber-100 text-xs font-bold transition shrink-0">
+          ← Salir
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span id="hud-turn-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wide bg-amber-400/20 border border-amber-400/45 text-amber-200 truncate">
+              Tu Turno
+            </span>
+            <span id="hud-extra-plays-badge" class="hidden px-2 py-0.5 rounded-md text-[11px] font-black bg-cyan-500/25 border border-cyan-400/50 text-cyan-200">
+              ⏱️ +2 Jugadas
+            </span>
+            <span id="hud-room-pill" class="hidden px-2 py-0.5 rounded-md bg-black/50 border border-amber-500/30 text-[11px] font-mono text-amber-200 cursor-pointer" title="Copiar código">
+              LAB-000
+            </span>
+          </div>
+          <div id="hud-last-action" class="text-[11px] text-emerald-100/75 truncate max-w-[165px] sm:max-w-md mt-0.5">
+            Partida iniciada. ¡Completa 4 órganos sanos!
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
+        <!-- Pila de Mazo y Descarte -->
+        <div class="flex items-center gap-1.5 bg-black/45 border border-amber-500/25 rounded-xl px-2 py-1 text-xs">
+          <div id="deck-pile-anchor" title="Cartas en Mazo" class="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 font-bold text-emerald-200">
+            <span>🃏</span><span id="hud-deck-count">0</span>
+          </div>
+          <div id="discard-pile-anchor" title="Pila de Descartes" class="flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-rose-500/15 border border-rose-400/30 font-bold text-rose-200">
+            <span>🗑️</span><span id="hud-discard-count">0</span>
+          </div>
+        </div>
+
+        <!-- Controles de Jazz + Volumen + SFX -->
+        <div class="flex items-center gap-1.5 bg-black/45 border border-amber-500/25 rounded-xl px-2 py-1">
+          <button id="btn-jazz-game" title="Activar/Pausar Música Jazz" class="flex items-center gap-1.5 text-amber-200 hover:text-white text-xs font-bold transition px-1">
+            <span id="eq-game" class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+            <span class="hidden md:inline">Jazz</span>
+          </button>
+          <input id="jazz-vol-game" type="range" min="0" max="100" value="42" class="gold-slider w-12 sm:w-16 h-1.5" title="Volumen Música Jazz" />
+          <div class="w-px h-3.5 bg-amber-500/25"></div>
+          <button id="btn-toggle-sound" title="Efectos de sonido (SFX)" class="px-1 text-emerald-200 hover:text-white text-xs font-bold transition">
+            🔊
+          </button>
+        </div>
+
+        <button id="btn-toggle-log" title="Historial de jugadas" class="p-2 rounded-xl bg-black/45 hover:bg-black/70 border border-amber-500/25 text-amber-100 text-xs font-bold transition">
+          📜
+        </button>
+        <button id="btn-open-deck-viewer-game" title="Mazo y Reglas" class="px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-bold transition">
+          🃏 Mazo
+        </button>
+      </div>
+    </header>
+
+    <!-- ZONA DE RIVALES -->
+    <div id="rivals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 p-2.5 sm:p-3"></div>
+
+    <!-- BARRA DE ACCIÓN / GUÍA CONTEXTUAL -->
+    <div id="action-banner" class="mx-2.5 sm:mx-3 mb-2 rounded-xl px-3.5 py-2.5 glass-luxe flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm transition">
+      <div id="action-banner-text" class="text-amber-50 font-medium flex-1 min-w-[200px]">
+        Selecciona una carta de tu mano para ver dónde jugarla.
+      </div>
+      <div id="action-banner-buttons" class="flex items-center gap-2 shrink-0"></div>
+    </div>
+
+    <!-- MI CUERPO (ZONA DEL JUGADOR) -->
+    <div id="my-body-panel" class="mx-2.5 sm:mx-3 mb-2 rounded-2xl bg-black/35 border border-amber-400/30 p-3 sm:p-4 shadow-xl backdrop-blur-sm transition">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f5d061]"></span>
+          <h3 id="my-body-title" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-200">Tu Cuerpo</h3>
+          <span id="my-healthy-count" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-[11px] font-bold">0/4 sanos</span>
+        </div>
+        <!-- Reacciones rápidas -->
+        <div class="flex items-center gap-1">
+          <button data-react="😂" class="react-btn w-7 h-7 rounded-lg bg-black/45 hover:bg-amber-500/20 border border-amber-500/20 text-sm transition">😂</button>
+          <button data-react="😱" class="react-btn w-7 h-7 rounded-lg bg-black/45 hover:bg-amber-500/20 border border-amber-500/20 text-sm transition">😱</button>
+          <button data-react="🦠" class="react-btn w-7 h-7 rounded-lg bg-black/45 hover:bg-amber-500/20 border border-amber-500/20 text-sm transition">🦠</button>
+          <button data-react="💉" class="react-btn w-7 h-7 rounded-lg bg-black/45 hover:bg-amber-500/20 border border-amber-500/20 text-sm transition">💉</button>
+          <button data-react="🥂" class="react-btn w-7 h-7 rounded-lg bg-black/45 hover:bg-amber-500/20 border border-amber-500/20 text-sm transition">🥂</button>
+        </div>
+      </div>
+
+      <!-- Slots de mis órganos -->
+      <div id="my-organs-container" class="flex flex-wrap gap-2.5 min-h-[108px] items-stretch"></div>
+    </div>
+
+    <!-- MI MANO (INFERIOR) -->
+    <div class="mt-auto bg-[#030f0c]/92 border-t border-amber-500/25 px-3 pt-3 pb-4 sm:px-5 backdrop-blur-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-200/80">Tu Mano (3 cartas)</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-toggle-discard-mode" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-xs font-bold transition">
+            🗑️ Modo Descartar
+          </button>
+          <button id="btn-confirm-discard" class="hidden px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold transition shadow-md">
+            Botar seleccionadas (0)
+          </button>
+        </div>
+      </div>
+      <div id="my-hand-container" class="flex items-end justify-start sm:justify-center gap-2.5 sm:gap-4 overflow-x-auto pb-1 pt-3 px-1"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL DESPLEGABLE DE HISTORIAL ==================== -->
+  <div id="log-drawer" class="hidden fixed inset-y-0 right-0 z-50 w-80 max-w-[90vw] bg-[#04120f]/95 border-l border-amber-500/30 shadow-2xl flex flex-col backdrop-blur-lg">
+    <div class="p-4 border-b border-amber-500/20 flex items-center justify-between">
+      <h3 class="font-extrabold text-sm text-amber-200">📜 Historial de Mesa</h3>
+      <button id="btn-close-log" class="px-2.5 py-1 rounded-lg bg-black/50 border border-amber-500/25 text-amber-100 text-xs font-bold">✕</button>
+    </div>
+    <div id="log-list" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div>
+  </div>
+
+  <!-- ==================== MODAL DE DETALLE / LUPA DE CARTA ==================== -->
+  <div id="card-zoom-modal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-xs w-full flex flex-col items-center gap-3">
+      <div id="card-zoom-container" class="w-64 sm:w-72"></div>
+      <button id="btn-close-zoom" class="px-5 py-2.5 rounded-xl bg-black/70 hover:bg-black border border-amber-400/40 text-amber-100 text-xs font-bold transition">
+        Cerrar vista previa
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL VISOR DE MAZO Y REGLAS ==================== -->
+  <div id="deck-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="glass-luxe rounded-2xl max-w-4xl w-full max-h-[90dvh] flex flex-col">
+      <div class="p-4 border-b border-amber-500/20 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-luxe font-black text-base sm:text-lg text-amber-200">🃏 Mazo Oficial y Reglas · BIO-LAB</h3>
+          <p id="modal-deck-summary" class="text-xs text-emerald-100/70 mt-0.5">Base: 68 · Evolución 2: 33 (101) · Halloween opcional: 12 (Total 113)</p>
+        </div>
+        <button id="btn-close-deck-modal" class="px-3 py-1.5 rounded-lg bg-black/50 hover:bg-black border border-amber-500/30 text-amber-100 text-xs font-bold">Cerrar</button>
+      </div>
+
+      <!-- Pestañas de filtro por Expansión -->
+      <div class="px-4 pt-3 pb-2 border-b border-amber-500/15 flex flex-wrap gap-1.5" id="deck-exp-tabs">
+        <button data-exp="all" class="deck-exp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/45">Todas (113)</button>
+        <button data-exp="base" class="deck-exp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-black/45 text-slate-300 border border-emerald-900">Base (68)</button>
+        <button data-exp="evo" class="deck-exp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-black/45 text-slate-300 border border-emerald-900">Evolución 2 (33)</button>
+        <button data-exp="halloween" class="deck-exp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-black/45 text-slate-300 border border-emerald-900">Halloween (12)</button>
+        <button data-exp="rules" class="deck-exp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-black/45 text-slate-300 border border-emerald-900">📖 Reglas</button>
+      </div>
+
+      <!-- Sub-filtros por Categoría -->
+      <div class="px-4 py-2 border-b border-amber-500/15 flex flex-wrap gap-1.5 bg-black/30" id="deck-cat-tabs">
+        <button data-cat="all" class="deck-cat-tab px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">Todas las categorías</button>
+        <button data-cat="organ" class="deck-cat-tab px-2.5 py-1 rounded-md text-[11px] font-bold bg-black/45 text-slate-300 border border-emerald-900">Órganos</button>
+        <button data-cat="virus" class="deck-cat-tab px-2.5 py-1 rounded-md text-[11px] font-bold bg-black/45 text-slate-300 border border-emerald-900">Virus</button>
+        <button data-cat="medicine" class="deck-cat-tab px-2.5 py-1 rounded-md text-[11px] font-bold bg-black/45 text-slate-300 border border-emerald-900">Medicinas</button>
+        <button data-cat="treatment" class="deck-cat-tab px-2.5 py-1 rounded-md text-[11px] font-bold bg-black/45 text-slate-300 border border-emerald-900">Tratamientos</button>
+        <button data-cat="halloween" class="deck-cat-tab px-2.5 py-1 rounded-md text-[11px] font-bold bg-black/45 text-slate-300 border border-emerald-900">Halloween</button>
+      </div>
+
+      <!-- Contenido del visor -->
+      <div id="deck-modal-body" class="p-4 overflow-y-auto flex-1 space-y-3 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE VICTORIA LENTA Y CINEMATOGRÁFICA ==================== -->
+  <div id="victory-modal" class="hidden fixed inset-0 z-50 bg-[#020907]/92 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="victory-rays"></div>
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-[1]"></canvas>
+
+    <div class="relative z-10 w-full max-w-2xl glass-luxe border-2 border-amber-400/55 rounded-3xl p-6 sm:p-8 text-center my-auto shadow-[0_0_80px_rgba(212,175,55,0.22)]">
+      <!-- Fase 2: Corona/Trofeo + Título -->
+      <div id="vic-stage-trophy" class="vic-stage">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-b from-amber-300/25 to-amber-600/10 border border-amber-300/50 shadow-[0_0_35px_rgba(245,208,97,0.45)] mb-3">
+          <span class="text-5xl drop-shadow-lg">👑</span>
+        </div>
+        <div class="text-[11px] font-bold uppercase tracking-[0.35em] text-amber-300/80 mb-1">✦ Partida Completada ✦</div>
+        <h2 class="font-luxe text-4xl sm:text-5xl font-black tracking-wider victory-shimmer-text">¡VICTORIA!</h2>
+      </div>
+
+      <!-- Fase 3: Nombre del ganador + 4 órganos ganadores -->
+      <div id="vic-stage-winner" class="vic-stage mt-4">
+        <div class="text-xs uppercase tracking-[0.25em] text-emerald-200/75 font-bold">Campeón de la Mesa VIP</div>
+        <div id="victory-winner-name" class="font-luxe text-2xl sm:text-3xl font-extrabold text-amber-100 mt-1 drop-shadow-[0_0_18px_rgba(245,208,97,0.55)]">
+          GANÓ: Jugador
+        </div>
+        <p id="victory-subtitle" class="text-xs sm:text-sm text-emerald-200/80 mt-1">
+          Completó 4 órganos sanos de distinto tipo.
+        </p>
+
+        <!-- Fila de 4 órganos ganadores (aparición escalonada lenta) -->
+        <div id="victory-organs-row" class="mt-5 flex flex-wrap items-center justify-center gap-3 min-h-[118px]"></div>
+      </div>
+
+      <!-- Fase 4: Resumen de la partida + Botones -->
+      <div id="vic-stage-actions" class="vic-stage mt-6 pt-5 border-t border-amber-500/20">
+        <div id="victory-summary-box" class="mb-5 bg-black/45 border border-amber-500/20 rounded-2xl p-3.5 text-left"></div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="btn-rematch" class="btn-gold flex-1 py-3.5 rounded-xl font-black text-sm tracking-wide transition">
+            🔄 Jugar otra partida
+          </button>
+          <button id="btn-victory-lobby" class="flex-1 py-3.5 rounded-xl bg-black/55 hover:bg-black/80 border border-amber-400/35 text-amber-100 font-bold text-sm transition">
+            Volver al Lobby
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT PRINCIPAL (MÓDULO) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONFIGURACIÓN DE NUBE (FIREBASE - LISTO PARA VERCEL)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD_E0KTg6Tutr5zATP_edPdQIRCCVH2AyU",
+      authDomain: "virus-lab-9d28d.firebaseapp.com",
+      projectId: "virus-lab-9d28d",
+      storageBucket: "virus-lab-9d28d.firebasestorage.app",
+      messagingSenderId: "200749660335",
+      appId: "1:200749660335:web:67bec3f2043c7f1f08fc5a"
+    };
+
+    let fbApp = null;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudReady = false;
+    let roomUnsubscribe = null;
+
+    async function initCloud() {
+      const dot = document.getElementById('cloud-dot');
+      const statusText = document.getElementById('cloud-status-text');
+      const retryBtn = document.getElementById('btn-retry-cloud');
+      const note = document.getElementById('online-unavailable-note');
+
+      dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      statusText.textContent = 'Conectando laboratorio VIP...';
+      retryBtn.classList.add('hidden');
+
+      try {
+        if (!fbApp) {
+          fbApp = initializeApp(FIREBASE_CONFIG);
+          auth = getAuth(fbApp);
+          db = getFirestore(fbApp);
+        }
+
+        // Siempre usamos acceso anónimo directo en el proyecto personal virus-lab-9d28d
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
+
+        isCloudReady = true;
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+        statusText.textContent = 'En vivo · Nube conectada';
+        retryBtn.classList.add('hidden');
+        note.classList.add('hidden');
+      } catch (err) {
+        isCloudReady = false;
+        const code = err?.code || '';
+        console.warn('Estado de conexión Firebase:', code || err?.message);
+
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        retryBtn.classList.remove('hidden');
+
+        if (code === 'auth/configuration-not-found') {
+          statusText.textContent = 'Falta activar Authentication en Firebase (Bots listos)';
+          note.innerHTML = '<b>Falta 1 paso en Firebase:</b> Entra a tu proyecto <code>virus-lab-9d28d</code> → <b>Authentication → Comenzar → Sign-in method → Anónimo → Habilitar</b> y luego pulsa <b>↻ Reintentar</b>. Mientras tanto puedes jugar vs Bots.';
+        } else if (code === 'auth/admin-restricted-operation' || code === 'auth/operation-not-allowed') {
+          statusText.textContent = 'Falta activar acceso Anónimo en Firebase (Bots listos)';
+          note.innerHTML = 'En Firebase ve a <b>Authentication → Sign-in method → Anónimo</b>, actívalo y guarda. Luego pulsa <b>↻ Reintentar</b>.';
+        } else if (code === 'auth/unauthorized-domain') {
+          statusText.textContent = 'Dominio no autorizado en Firebase (Bots listos)';
+          note.innerHTML = 'Agrega este dominio en Firebase → <b>Authentication → Configuración → Dominios autorizados</b> y pulsa <b>↻ Reintentar</b>.';
+        } else {
+          statusText.textContent = 'Modo sin nube (Práctica vs Bots lista)';
+          note.innerHTML = 'No se pudo conectar con Firebase ahora mismo. Revisa Authentication (Anónimo) y Firestore, o juega ahora en <b>Práctica Rápida vs Bots</b>.';
+        }
+        note.classList.remove('hidden');
+      }
+    }
+
+    function getRoomDocRef(code) {
+      return doc(db, 'biolab_rooms', code);
+    }
+
+    // =========================================================================
+    // 2. MOTOR DE MÚSICA JAZZ DE CASINO RELAJANTE + SFX (WEB AUDIO API)
+    // =========================================================================
+    let sfxEnabled = true;
+    let sharedAudioCtx = null;
+
+    function getSharedAudioCtx() {
+      if (!sharedAudioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) sharedAudioCtx = new AC();
+      }
+      if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    class CasinoJazzEngine {
+      constructor() {
+        this.isPlaying = false;
+        this.userPaused = false;
+        this.volume = 0.42;
+        this.masterGain = null;
+        this.delayNode = null;
+        this.delayGain = null;
+        this.noiseBuffer = null;
+        this.timer = null;
+        this.step = 0; // 1 step = corchea con swing (8 steps por compás)
+        this.bar = 0;
+
+        // Progresión cálida de Jazz Lounge (8 compases): Dm9 -> G13 -> Cmaj9 -> A7#5 -> Dm9 -> G13 -> Em9 -> A13
+        this.progression = [
+          { bass: [73.42, 87.31, 98.00, 110.00], chord: [293.66, 349.23, 440.00, 523.25, 659.25], melody: [659.25, 587.33, 523.25, 440.00] },
+          { bass: [98.00, 110.00, 123.47, 87.31], chord: [246.94, 329.63, 349.23, 440.00, 587.33], melody: [587.33, 659.25, 523.25, 493.88] },
+          { bass: [65.41, 82.41, 98.00, 123.47],  chord: [261.63, 329.63, 392.00, 493.88, 587.33], melody: [587.33, 523.25, 493.88, 392.00] },
+          { bass: [110.00, 98.00, 87.31, 82.41],  chord: [277.18, 349.23, 392.00, 523.25, 659.25], melody: [659.25, 523.25, 440.00, 392.00] },
+          { bass: [73.42, 87.31, 110.00, 103.83], chord: [293.66, 349.23, 440.00, 523.25, 659.25], melody: [659.25, 783.99, 659.25, 523.25] },
+          { bass: [98.00, 123.47, 110.00, 92.50], chord: [246.94, 329.63, 349.23, 440.00, 587.33], melody: [587.33, 493.88, 440.00, 392.00] },
+          { bass: [82.41, 98.00, 123.47, 116.54], chord: [246.94, 293.66, 369.99, 392.00, 493.88], melody: [493.88, 587.33, 659.25, 739.99] },
+          { bass: [110.00, 103.83, 98.00, 82.41], chord: [277.18, 329.63, 392.00, 493.88, 554.37], melody: [659.25, 554.37, 493.88, 440.00] }
+        ];
+      }
+
+      setupNodes() {
+        const ctx = getSharedAudioCtx();
+        if (!ctx) return null;
+        if (!this.masterGain) {
+          this.masterGain = ctx.createGain();
+          this.masterGain.gain.value = this.volume * 0.42;
+          this.masterGain.connect(ctx.destination);
+
+          // Eco suave para vibráfono y Rhodes
+          this.delayNode = ctx.createDelay(1.0);
+          this.delayNode.delayTime.value = 0.36;
+          this.delayGain = ctx.createGain();
+          this.delayGain.gain.value = 0.24;
+          const delayFilter = ctx.createBiquadFilter();
+          delayFilter.type = 'lowpass';
+          delayFilter.frequency.value = 1600;
+
+          this.delayNode.connect(delayFilter);
+          delayFilter.connect(this.delayGain);
+          this.delayGain.connect(this.delayNode);
+          this.delayGain.connect(this.masterGain);
+
+          // Buffer de ruido blanco para escobillas de jazz
+          const len = ctx.sampleRate * 0.4;
+          this.noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = this.noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        }
+        return ctx;
+      }
+
+      setVolume(val01) {
+        this.volume = Math.max(0, Math.min(1, val01));
+        if (this.masterGain && sharedAudioCtx) {
+          this.masterGain.gain.setTargetAtTime(this.volume * 0.42, sharedAudioCtx.currentTime, 0.08);
+        }
+      }
+
+      start() {
+        const ctx = this.setupNodes();
+        if (!ctx || this.isPlaying) return;
+        this.isPlaying = true;
+        this.userPaused = false;
+        this.updateUI();
+        this.scheduleNext();
+      }
+
+      stop(byUser = true) {
+        this.isPlaying = false;
+        if (byUser) this.userPaused = true;
+        clearTimeout(this.timer);
+        this.updateUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) this.stop(true);
+        else this.start();
+      }
+
+      updateUI() {
+        const eqs = [document.getElementById('eq-lobby'), document.getElementById('eq-game')];
+        eqs.forEach(el => { if (el) el.classList.toggle('eq-playing', this.isPlaying); });
+        const lbl = document.getElementById('jazz-label-lobby');
+        if (lbl) lbl.textContent = this.isPlaying ? 'Jazz ON' : 'Jazz OFF';
+      }
+
+      scheduleNext() {
+        if (!this.isPlaying) return;
+        const ctx = getSharedAudioCtx();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + 0.04;
+        const barData = this.progression[this.bar % this.progression.length];
+        const beatStep = this.step % 8; // 8 corcheas por compás
+
+        // 1. Contrabajo acústico (walking bass en tiempos 0, 2, 4, 6)
+        if (beatStep % 2 === 0) {
+          const bassNote = barData.bass[(beatStep / 2) % 4];
+          this.playBass(ctx, bassNote, now, 0.68);
+        }
+
+        // 2. Acordes cálidos de Piano Eléctrico Rhodes (en tiempo 0 y comping sincopado en 3 o 5)
+        if (beatStep === 0) {
+          this.playRhodesChord(ctx, barData.chord, now, 1.85, 0.055);
+        } else if (beatStep === 5 && Math.random() < 0.72) {
+          this.playRhodesChord(ctx, barData.chord.slice(1), now, 0.95, 0.036);
+        }
+
+        // 3. Escobillas de batería de jazz muy sutiles (patrón swing)
+        if (beatStep === 0 || beatStep === 2 || beatStep === 4 || beatStep === 6) {
+          this.playBrush(ctx, now, beatStep === 2 || beatStep === 6 ? 0.022 : 0.013, 0.16);
+        } else if (beatStep === 3 || beatStep === 7) {
+          this.playBrush(ctx, now, 0.010, 0.09);
+        }
+
+        // 4. Notas esporádicas y delicadas de vibráfono lounge
+        if ((beatStep === 2 || beatStep === 5 || beatStep === 7) && Math.random() < 0.34) {
+          const mel = barData.melody[Math.floor(Math.random() * barData.melody.length)];
+          this.playVibraphone(ctx, mel, now, 1.35, 0.042);
+        }
+
+        // Tempo ~78 BPM -> negra = 769ms. Swing: corchea larga (~485ms) + corchea corta (~284ms)
+        const isEven = (this.step % 2 === 0);
+        const nextDelayMs = isEven ? 485 : 284;
+
+        this.step++;
+        if (this.step % 8 === 0) this.bar++;
+
+        this.timer = setTimeout(() => this.scheduleNext(), nextDelayMs);
+      }
+
+      playRhodesChord(ctx, freqs, time, dur, peak) {
+        freqs.forEach((f, idx) => {
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(f, time + idx * 0.018);
+          osc2.frequency.setValueAtTime(f * 1.0025, time + idx * 0.018); // ligero detune cálido
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1450, time);
+          filter.frequency.exponentialRampToValueAtTime(520, time + dur);
+
+          gain.gain.setValueAtTime(0.0001, time + idx * 0.018);
+          gain.gain.linearRampToValueAtTime(peak, time + idx * 0.018 + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + idx * 0.018 + dur);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          gain.connect(this.delayNode);
+
+          osc1.start(time + idx * 0.018);
+          osc2.start(time + idx * 0.018);
+          osc1.stop(time + idx * 0.018 + dur + 0.05);
+          osc2.stop(time + idx * 0.018 + dur + 0.05);
+        });
+      }
+
+      playBass(ctx, freq, time, dur) {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, time);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(340, time);
+
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(0.16, time + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+        osc.connect(filter).connect(gain).connect(this.masterGain);
+        osc.start(time);
+        osc.stop(time + dur + 0.04);
+      }
+
+      playBrush(ctx, time, peak, dur) {
+        if (!this.noiseBuffer) return;
+        const src = ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(5200, time);
+        filter.Q.value = 1.6;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(peak, time + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+        src.connect(filter).connect(gain).connect(this.masterGain);
+        src.start(time);
+        src.stop(time + dur + 0.02);
+      }
+
+      playVibraphone(ctx, freq, time, dur, peak) {
+        const osc = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+
+        // Vibrato suave típico de vibráfono
+        lfo.frequency.setValueAtTime(4.8, time);
+        lfoGain.gain.setValueAtTime(3.2, time);
+        lfo.connect(lfoGain).connect(osc.frequency);
+
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(peak, time + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        gain.connect(this.delayNode);
+
+        osc.start(time);
+        lfo.start(time);
+        osc.stop(time + dur + 0.05);
+        lfo.stop(time + dur + 0.05);
+      }
+
+      // Fanfarria lenta, cálida y elegante de Jazz para la victoria
+      playVictoryJazzFanfare() {
+        if (!sfxEnabled && !this.isPlaying) return;
+        const ctx = this.setupNodes();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.1;
+
+        // Acorde Cmaj9 cálido sostenido + arpegio lento de vibráfono
+        this.playRhodesChord(ctx, [261.63, 329.63, 392.00, 493.88, 587.33], now, 3.8, 0.085);
+        const arpeggio = [392.00, 493.88, 587.33, 659.25, 783.99, 987.77];
+        arpeggio.forEach((f, i) => {
+          this.playVibraphone(ctx, f, now + 0.35 + i * 0.34, 2.2, 0.068);
+        });
+        setTimeout(() => {
+          if (sharedAudioCtx) {
+            this.playRhodesChord(sharedAudioCtx, [261.63, 329.63, 392.00, 493.88, 659.25], sharedAudioCtx.currentTime, 3.6, 0.075);
+          }
+        }, 2500);
+      }
+    }
+
+    const jazzEngine = new CasinoJazzEngine();
+
+    // Autoplay respetuoso: inicia suavemente en la primera interacción del usuario
+    function handleFirstUserGesture() {
+      if (!jazzEngine.isPlaying && !jazzEngine.userPaused) {
+        jazzEngine.start();
+      }
+      window.removeEventListener('pointerdown', handleFirstUserGesture);
+      window.removeEventListener('keydown', handleFirstUserGesture);
+    }
+    window.addEventListener('pointerdown', handleFirstUserGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstUserGesture, { passive: true });
+
+    function playSfx(kind) {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = getSharedAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (kind === 'swoosh') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(115, now + 0.14);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (kind === 'draw') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (kind === 'impact') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(48, now + 0.22);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (kind === 'chime') {
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.06);
+            gain.gain.setValueAtTime(0.075, now + i * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.22);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now + i * 0.06);
+            osc.stop(now + i * 0.06 + 0.23);
+          });
+        } else if (kind === 'alert') {
+          [440, 587.33].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+            gain.gain.setValueAtTime(0.08, now + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.18);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + 0.19);
+          });
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 3. METADATOS DE COLORES E ILUSTRACIONES SVG DEDICADAS (getCardArtSVG)
+    // =========================================================================
+    const COLOR_META = {
+      red:    { name: 'Corazón',        label: 'Rojo',       cls: 'card-red',    hex: '#fb7185' },
+      blue:   { name: 'Cerebro',        label: 'Azul',       cls: 'card-blue',   hex: '#38bdf8' },
+      yellow: { name: 'Hueso',          label: 'Amarillo',   cls: 'card-yellow', hex: '#facc15' },
+      green:  { name: 'Estómago',       label: 'Verde',      cls: 'card-green',  hex: '#34d399' },
+      multi:  { name: 'Cuerpo Comodín', label: 'Multicolor', cls: 'card-multi',  hex: '#f5d061' },
+      bionic: { name: 'Brazo Mecánico', label: 'Plomo',      cls: 'card-bionic', hex: '#cbd5e1' }
+    };
+
+    function getCardArtSVG(card, sizeClass = 'w-14 h-14 sm:w-16 sm:h-16') {
+      const meta = COLOR_META[card.color] || COLOR_META.multi;
+      const c = meta.hex;
+      const isMulti = card.color === 'multi';
+      const uid = 'g' + Math.random().toString(36).slice(2, 7);
+
+      // ---- 1. ÓRGANOS ----
+      if (card.type === 'organ') {
+        if (card.color === 'blue') {
+          return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+            <defs><radialGradient id="${uid}" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></radialGradient></defs>
+            <circle cx="40" cy="40" r="32" fill="#38bdf8" fill-opacity="0.12"/>
+            <path fill="url(#${uid})" stroke="#bae6fd" stroke-width="2" d="M38 18c-8 0-14 5-15 12-5 2-8 7-8 13 0 6 4 11 10 12 2 5 7 8 13 8h2V18h-2zm4 0h-2v45h2c6 0 11-3 13-8 6-1 10-6 10-12 0-6-3-11-8-13-1-7-7-12-15-12z"/>
+            <path stroke="#082f49" stroke-width="2.4" stroke-linecap="round" fill="none" d="M40 20v41M26 30c4 0 6 3 6 6M54 30c-4 0-6 3-6 6M22 44c5 0 8-2 9-5M58 44c-5 0-8-2-9-5M29 53c4 0 6-2 7-4M51 53c-4 0-6-2-7-4"/>
+            <circle cx="25" cy="28" r="2.2" fill="#e0f2fe"/><circle cx="55" cy="42" r="2.2" fill="#e0f2fe"/>
+          </svg>`;
+        }
+        if (card.color === 'green') {
+          return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+            <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs>
+            <circle cx="40" cy="40" r="32" fill="#34d399" fill-opacity="0.12"/>
+            <path fill="url(#${uid})" stroke="#a7f3d0" stroke-width="2" d="M35 13c0 7-4 11-10 15-8 5-11 13-9 22 2 10 11 17 22 17 13 0 23-8 26-20 2-11-4-20-13-22-5-1-8 3-8 7 0 5-3 8-7 7-4-1-4-6 1-10 5-4 7-8 7-16h-9z"/>
+            <path stroke="#ecfdf5" stroke-opacity="0.55" stroke-width="2.6" stroke-linecap="round" fill="none" d="M25 36c-3 5-2 13 3 18M49 52c4-3 7-8 7-14"/>
+          </svg>`;
+        }
+        if (card.color === 'red') {
+          return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+            <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#9f1239"/></linearGradient></defs>
+            <circle cx="40" cy="40" r="32" fill="#f43f5e" fill-opacity="0.14"/>
+            <path fill="#be123c" d="M31 12h7v12h-7zM43 14h6v10h-6z"/>
+            <path fill="url(#${uid})" stroke="#fecdd3" stroke-width="2" d="M40 66S16 51 16 33c0-10 7.5-17 16.5-17 5 0 7.5 3 7.5 5.5C40 19 42.5 16 47.5 16 56.5 16 64 23 64 33c0 18-24 33-24 33z"/>
+            <path stroke="#fff1f2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M23 39h9l4-9 6 17 4-8h11"/>
+          </svg>`;
+        }
+        if (card.color === 'yellow') {
+          return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+            <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#eab308"/></linearGradient></defs>
+            <circle cx="40" cy="40" r="32" fill="#facc15" fill-opacity="0.12"/>
+            <g transform="rotate(-38 40 40)">
+              <rect x="20" y="33" width="40" height="14" rx="4" fill="url(#${uid})" stroke="#fef9c3" stroke-width="2"/>
+              <circle cx="20" cy="33" r="8.5" fill="url(#${uid})" stroke="#fef9c3" stroke-width="2"/>
+              <circle cx="20" cy="47" r="8.5" fill="url(#${uid})" stroke="#fef9c3" stroke-width="2"/>
+              <circle cx="60" cy="33" r="8.5" fill="url(#${uid})" stroke="#fef9c3" stroke-width="2"/>
+              <circle cx="60" cy="47" r="8.5" fill="url(#${uid})" stroke="#fef9c3" stroke-width="2"/>
+              <line x1="28" y1="38" x2="52" y2="38" stroke="#fff" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>`;
+        }
+        if (card.color === 'bionic') {
+          return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+            <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient></defs>
+            <circle cx="40" cy="40" r="33" fill="#22d3ee" fill-opacity="0.12"/>
+            <path d="M18 54L32 40L48 44L60 28" stroke="#64748b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M18 54L32 40L48 44L60 28" stroke="url(#${uid})" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="32" cy="40" r="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/>
+            <circle cx="32" cy="40" r="3.5" fill="#22d3ee"/>
+            <circle cx="48" cy="44" r="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="48" cy="44" r="2.5" fill="#38bdf8"/>
+            <path d="M56 21l8 2-2 8M62 24l5-6" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <rect x="12" y="49" width="12" height="12" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="33%" stop-color="#fb7185"/><stop offset="66%" stop-color="#34d399"/><stop offset="100%" stop-color="#facc15"/></linearGradient></defs>
+          <circle cx="40" cy="40" r="33" fill="none" stroke="url(#${uid})" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <circle cx="40" cy="19" r="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+          <path d="M26 30h28l-3 15H29z" fill="#fb7185" stroke="#ffe4e6" stroke-width="1.5"/>
+          <path d="M29 45h22l-2 11H31z" fill="#34d399" stroke="#d1fae5" stroke-width="1.5"/>
+          <path d="M31 56h8v14h-6zM41 56h8l-2 14h-6z" fill="#facc15" stroke="#fef9c3" stroke-width="1.2"/>
+          <path d="M26 31l-8 14 4 3 6-11M54 31l8 14-4 3-6-11" fill="#c084fc"/>
+        </svg>`;
+      }
+
+      // ---- 2. MEDICAMENTO NIVEL 1 ----
+      if (card.type === 'medicine') {
+        const fill = isMulti ? `url(#${uid})` : c;
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="35%" stop-color="#facc15"/><stop offset="70%" stop-color="#34d399"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+          <circle cx="40" cy="40" r="31" fill="${isMulti ? '#f5d061' : c}" fill-opacity="0.14"/>
+          <g transform="rotate(-35 40 40)">
+            <rect x="16" y="27" width="48" height="26" rx="13" fill="${fill}" stroke="#ffffff" stroke-width="2.2"/>
+            <path d="M40 27h11a13 13 0 0 1 0 26H40z" fill="#f8fafc" fill-opacity="0.92"/>
+            <path d="M47 36h8M51 32v8" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
+          <rect x="46" y="54" width="28" height="15" rx="5" fill="#0f172a" stroke="${isMulti ? '#f5d061' : c}" stroke-width="1.6"/>
+          <text x="60" y="65" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900">NV.1</text>
+        </svg>`;
+      }
+
+      // ---- 3. MEDICAMENTO NIVEL 2 ----
+      if (card.type === 'exp_medicine') {
+        const fill = isMulti ? `url(#${uid})` : c;
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#34d399"/><stop offset="100%" stop-color="#facc15"/></linearGradient></defs>
+          <circle cx="40" cy="40" r="32" fill="${isMulti ? '#22d3ee' : c}" fill-opacity="0.18"/>
+          <path d="M33 14h14v12l15 28c2 4-1 9-6 9H24c-5 0-8-5-6-9l15-28V14z" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.4"/>
+          <path d="M23 48h34l4 8c1 2-1 5-4 5H23c-3 0-5-3-4-5l4-8z" fill="${fill}"/>
+          <circle cx="35" cy="41" r="3" fill="#fef08a"/><circle cx="45" cy="36" r="2.2" fill="#fff"/>
+          <path d="M29 14h22" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="44" y="54" width="30" height="15" rx="5" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="59" y="65" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="900">NV.2</text>
+        </svg>`;
+      }
+
+      // ---- 4. VIRUS NIVEL 1 ----
+      if (card.type === 'virus') {
+        const fill = isMulti ? `url(#${uid})` : c;
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="35%" stop-color="#facc15"/><stop offset="70%" stop-color="#34d399"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+          <g stroke="${isMulti ? '#f5d061' : c}" stroke-width="4" stroke-linecap="round">
+            <line x1="40" y1="10" x2="40" y2="23"/><line x1="40" y1="57" x2="40" y2="70"/>
+            <line x1="10" y1="40" x2="23" y2="40"/><line x1="57" y1="40" x2="70" y2="40"/>
+            <line x1="19" y1="19" x2="28" y2="28"/><line x1="52" y1="52" x2="61" y2="61"/>
+            <line x1="61" y1="19" x2="52" y2="28"/><line x1="28" y1="52" x2="19" y2="61"/>
+          </g>
+          <circle cx="40" cy="40" r="18" fill="${fill}" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="33" cy="36" r="3" fill="#0f172a"/><circle cx="47" cy="36" r="3" fill="#0f172a"/>
+          <path d="M32 47c4-3.5 12-3.5 16 0" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <rect x="46" y="55" width="28" height="15" rx="5" fill="#0f172a" stroke="${isMulti ? '#f5d061' : c}" stroke-width="1.6"/>
+          <text x="60" y="66" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900">NV.1</text>
+        </svg>`;
+      }
+
+      // ---- 5. VIRUS NIVEL 2 ----
+      if (card.type === 'evolved_virus') {
+        const fill = isMulti ? `url(#${uid})` : c;
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#facc15"/></linearGradient></defs>
+          <circle cx="40" cy="40" r="33" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4 4"/>
+          <polygon points="40,7 46,21 61,15 56,30 72,35 58,45 65,60 49,56 40,71 31,56 15,60 22,45 8,35 24,30 19,15 34,21" fill="${fill}" stroke="#fef08a" stroke-width="2"/>
+          <path d="M29 33l7 4-7 2zM51 33l-7 4 7 2z" fill="#0f172a"/>
+          <path d="M30 47l4-4 6 4 6-4 4 4" stroke="#0f172a" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+          <rect x="44" y="55" width="30" height="15" rx="5" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="59" y="66" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="900">NV.2</text>
+        </svg>`;
+      }
+
+      // ---- 6. TRATAMIENTOS ----
+      if (card.subtype === 'transplant') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <circle cx="24" cy="30" r="11" fill="#fb7185" stroke="#ffe4e6" stroke-width="2"/>
+          <circle cx="56" cy="50" r="11" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+          <path d="M36 22c12-4 22 2 24 13" stroke="#e879f9" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <polygon points="61,39 55,31 65,31" fill="#e879f9"/>
+          <path d="M44 58c-12 4-22-2-24-13" stroke="#34d399" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <polygon points="19,41 25,49 15,49" fill="#34d399"/>
+        </svg>`;
+      }
+      if (card.subtype === 'thief') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <rect x="14" y="22" width="52" height="18" rx="9" fill="#0f172a" stroke="#c084fc" stroke-width="2.5"/>
+          <circle cx="29" cy="31" r="4.5" fill="#f8fafc"/><circle cx="51" cy="31" r="4.5" fill="#f8fafc"/>
+          <circle cx="30" cy="31" r="2" fill="#0f172a"/><circle cx="50" cy="31" r="2" fill="#0f172a"/>
+          <path d="M26 56c0-8 6-12 14-12s14 4 14 12" fill="#fb7185" stroke="#ffe4e6" stroke-width="2"/>
+          <path d="M22 60h36" stroke="#c084fc" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (card.subtype === 'contagion') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="26" cy="28" r="9" fill="#34d399" stroke="#d1fae5" stroke-width="2"/>
+          <circle cx="56" cy="28" r="9" fill="#facc15" stroke="#fef9c3" stroke-width="2"/>
+          <circle cx="40" cy="56" r="10" fill="#fb7185" stroke="#ffe4e6" stroke-width="2"/>
+          <path d="M35 28h12M31 36l6 11M49 36l-6 11" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (card.subtype === 'latex') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <path d="M28 62V34c0-3 4-3 4 0v10h3V22c0-3 4-3 4 0v20h3V19c0-3 4-3 4 0v23h3V26c0-3 4-3 4 0v20l4-6c2-3 6 0 4 4l-9 18H28z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="26" y="60" width="28" height="7" rx="3" fill="#38bdf8"/>
+        </svg>`;
+      }
+      if (card.subtype === 'medical_error') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <rect x="13" y="18" width="24" height="32" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="43" y="30" width="24" height="32" rx="4" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
+          <polygon points="44,12 31,42 41,42 36,68 52,36 42,36" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+        </svg>`;
+      }
+      if (card.subtype === 'overtime') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <circle cx="38" cy="42" r="24" fill="#0f172a" stroke="#22d3ee" stroke-width="3"/>
+          <path d="M38 26v16l11 6" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <rect x="46" y="12" width="26" height="18" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="59" y="25" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="900">+2</text>
+        </svg>`;
+      }
+      if (card.subtype === 'second_opinion') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <rect x="12" y="22" width="22" height="30" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2" transform="rotate(-10 23 37)"/>
+          <rect x="46" y="28" width="22" height="30" rx="4" fill="#c084fc" stroke="#fff" stroke-width="2" transform="rotate(10 57 43)"/>
+          <path d="M34 22h14l-4-5M46 58H32l4 5" stroke="#34d399" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (card.subtype === 'suit') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <path d="M40 11L64 21v18c0 16-10 26-24 31C26 65 16 55 16 39V21L40 11z" fill="#0e7490" stroke="#67e8f9" stroke-width="2.8"/>
+          <path d="M40 22v28M28 36h24" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (card.subtype === 'quarantine') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <rect x="18" y="22" width="44" height="40" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="3"/>
+          <path d="M28 22v-4a12 12 0 0 1 24 0v4" fill="none" stroke="#94a3b8" stroke-width="4"/>
+          <line x1="22" y1="32" x2="58" y2="52" stroke="#facc15" stroke-width="4"/>
+          <line x1="58" y1="32" x2="22" y2="52" stroke="#f43f5e" stroke-width="4"/>
+          <circle cx="40" cy="42" r="7" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+        </svg>`;
+      }
+
+      // ---- 7. HALLOWEEN ----
+      if (card.type === 'pumpkin_virus') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <path d="M38 14c0-4 5-6 8-4" stroke="#4ade80" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <ellipse cx="40" cy="45" rx="26" ry="21" fill="#f97316" stroke="#fed7aa" stroke-width="2"/>
+          <polygon points="28,39 35,36 33,44" fill="#fef08a"/><polygon points="52,39 45,36 47,44" fill="#fef08a"/>
+          <path d="M27 52l5-3 4 3 4-3 4 3 4-3 5 3" stroke="#fef08a" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (card.type === 'witch_potion') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <circle cx="40" cy="47" r="21" fill="#1e1b4b" stroke="#a855f7" stroke-width="2.5"/>
+          <ellipse cx="40" cy="30" rx="18" ry="6" fill="#4ade80"/>
+          <circle cx="34" cy="21" r="4" fill="#86efac"/><circle cx="46" cy="17" r="3" fill="#c084fc"/>
+          <path d="M24 66h32" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (card.subtype === 'trick_treat') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <polygon points="14,32 26,40 14,48" fill="#fb7185"/><polygon points="66,32 54,40 66,48" fill="#fb7185"/>
+          <ellipse cx="40" cy="40" rx="17" ry="13" fill="#f97316" stroke="#fef08a" stroke-width="2.2"/>
+          <path d="M32 30l4 20M44 28l4 24" stroke="#fef08a" stroke-width="3"/>
+        </svg>`;
+      }
+      if (card.subtype === 'boo') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <path d="M20 62V36a20 20 0 0 1 40 0v26l-7-6-7 6-6-6-6 6-7-6-7 6z" fill="#f8fafc" stroke="#c084fc" stroke-width="2.4"/>
+          <circle cx="33" cy="36" r="4" fill="#0f172a"/><circle cx="47" cy="36" r="4" fill="#0f172a"/>
+          <ellipse cx="40" cy="47" rx="5" ry="7" fill="#0f172a"/>
+        </svg>`;
+      }
+      if (card.subtype === 'resurrection') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <path d="M22 64V32a18 18 0 0 1 36 0v32H22z" fill="#475569" stroke="#cbd5e1" stroke-width="2.5"/>
+          <path d="M40 28v18M32 36h16" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+          <path d="M14 64h52" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (card.subtype === 'phantom') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <circle cx="40" cy="40" r="28" fill="#a855f7" fill-opacity="0.18"/>
+          <path d="M24 62V36c0-11 7-18 16-18s16 7 16 18v26l-8-7-8 7-8-7-8 7z" fill="#c084fc" fill-opacity="0.78" stroke="#f5d0fe" stroke-width="2"/>
+          <circle cx="34" cy="36" r="3" fill="#fef08a"/><circle cx="46" cy="36" r="3" fill="#fef08a"/>
+        </svg>`;
+      }
+      if (card.subtype === 'vampire') {
+        return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+          <path d="M16 32c14-10 34-10 48 0-8 16-16 26-24 26S24 48 16 32z" fill="#9f1239" stroke="#fda4af" stroke-width="2"/>
+          <polygon points="29,31 35,31 32,48" fill="#ffffff"/>
+          <polygon points="45,31 51,31 48,48" fill="#ffffff"/>
+          <circle cx="32" cy="51" r="2.5" fill="#f43f5e"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 80 80" class="${sizeClass} drop-shadow-md">
+        <path d="M52 18a20 20 0 1 0 10 35 16 16 0 1 1-10-35z" fill="#facc15"/>
+        <polygon points="36,24 20,56 52,56" fill="#4c1d95" stroke="#c084fc" stroke-width="2"/>
+        <ellipse cx="36" cy="56" rx="22" ry="5" fill="#581c87" stroke="#c084fc" stroke-width="2"/>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 4. CATÁLOGO EXACTO: BASE (68) + EVOLUCIÓN 2 (33) = 101 + HALLOWEEN (12)
+    // =========================================================================
+    const DECK_BLUEPRINT = [
+      // ==================== JUEGO BASE (68 CARTAS) ====================
+      { qty: 5, exp: 'base', cat: 'organ', type: 'organ', color: 'blue',   name: 'Cerebro Azul',     desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.' },
+      { qty: 5, exp: 'base', cat: 'organ', type: 'organ', color: 'green',  name: 'Estómago Verde',   desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.' },
+      { qty: 5, exp: 'base', cat: 'organ', type: 'organ', color: 'red',    name: 'Corazón Rojo',     desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.' },
+      { qty: 5, exp: 'base', cat: 'organ', type: 'organ', color: 'yellow', name: 'Hueso Amarillo',   desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.' },
+      { qty: 1, exp: 'base', cat: 'organ', type: 'organ', color: 'multi',  name: 'Cuerpo Completo',  desc: 'Comodín de órgano: recibe curas o virus de cualquier color.' },
+
+      { qty: 4, exp: 'base', cat: 'medicine', type: 'medicine', color: 'blue',   name: 'Med. Azul Nv.1',     desc: 'Cura 1 virus Nv.1 o vacuna un Cerebro sano.' },
+      { qty: 4, exp: 'base', cat: 'medicine', type: 'medicine', color: 'red',    name: 'Med. Roja Nv.1',     desc: 'Cura 1 virus Nv.1 o vacuna un Corazón sano.' },
+      { qty: 4, exp: 'base', cat: 'medicine', type: 'medicine', color: 'green',  name: 'Med. Verde Nv.1',    desc: 'Cura 1 virus Nv.1 o vacuna un Estómago sano.' },
+      { qty: 4, exp: 'base', cat: 'medicine', type: 'medicine', color: 'yellow', name: 'Med. Amarilla Nv.1', desc: 'Cura 1 virus Nv.1 o vacuna un Hueso sano.' },
+      { qty: 4, exp: 'base', cat: 'medicine', type: 'medicine', color: 'multi',  name: 'Med. Comodín Nv.1',  desc: 'Cura 1 virus Nv.1 o vacuna un órgano de cualquier color.' },
+
+      { qty: 4, exp: 'base', cat: 'virus', type: 'virus', color: 'blue',   name: 'Virus Azul Nv.1',     desc: 'Infecta Cerebro sano o quita vacuna. Con 2 virus extirpa.' },
+      { qty: 4, exp: 'base', cat: 'virus', type: 'virus', color: 'red',    name: 'Virus Rojo Nv.1',     desc: 'Infecta Corazón sano o quita vacuna. Con 2 virus extirpa.' },
+      { qty: 4, exp: 'base', cat: 'virus', type: 'virus', color: 'green',  name: 'Virus Verde Nv.1',    desc: 'Infecta Estómago sano o quita vacuna. Con 2 virus extirpa.' },
+      { qty: 4, exp: 'base', cat: 'virus', type: 'virus', color: 'yellow', name: 'Virus Amarillo Nv.1', desc: 'Infecta Hueso sano o quita vacuna. Con 2 virus extirpa.' },
+      { qty: 1, exp: 'base', cat: 'virus', type: 'virus', color: 'multi',  name: 'Virus Comodín Nv.1',  desc: 'Infecta órgano sano de cualquier color o quita 1 vacuna.' },
+
+      { qty: 3, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'transplant',    name: 'Trasplante',        desc: 'Intercambia 1 órgano tuyo por 1 órgano no inmune rival.' },
+      { qty: 3, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'thief',         name: 'Ladrón de Órganos', desc: 'Roba 1 órgano no inmune de otro jugador para tu cuerpo.' },
+      { qty: 2, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'contagion',     name: 'Contagio',          desc: 'Pasa tus virus activos a órganos sanos de tus rivales.' },
+      { qty: 1, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'latex',         name: 'Guante de Látex',   desc: 'Todos los demás jugadores descartan toda su mano.' },
+      { qty: 1, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'medical_error', name: 'Error Médico',      desc: 'Intercambia todo tu cuerpo completo con el de otro jugador.' },
+
+      // ==================== EVOLUCIÓN 2 (33 CARTAS) ====================
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'blue',   name: 'Cerebro Azul',   desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.' },
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'green',  name: 'Estómago Verde', desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.' },
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'red',    name: 'Corazón Rojo',   desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.' },
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'yellow', name: 'Hueso Amarillo', desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.' },
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'bionic', name: 'Brazo Mecánico', desc: 'Órgano biónico: los virus Nv.1 no pueden infectarlo.' },
+
+      { qty: 1, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'blue',   name: 'Med. Azul Nv.2',     desc: 'Inmuniza directo un Cerebro o elimina virus Nv.1 y Nv.2.' },
+      { qty: 1, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'red',    name: 'Med. Roja Nv.2',     desc: 'Inmuniza directo un Corazón o elimina virus Nv.1 y Nv.2.' },
+      { qty: 1, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'green',  name: 'Med. Verde Nv.2',    desc: 'Inmuniza directo un Estómago o elimina virus Nv.1 y Nv.2.' },
+      { qty: 1, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'yellow', name: 'Med. Amarilla Nv.2', desc: 'Inmuniza directo un Hueso o elimina virus Nv.1 y Nv.2.' },
+      { qty: 3, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'multi',  name: 'Med. Comodín Nv.2',  desc: 'Inmuniza directo cualquier órgano o elimina virus Nv.1/Nv.2.' },
+
+      { qty: 2, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'blue',   name: 'Virus Azul Nv.2',     desc: 'Mutante: atraviesa vacuna o infecta fuerte (pide Med. Nv.2).' },
+      { qty: 2, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'red',    name: 'Virus Rojo Nv.2',     desc: 'Mutante: atraviesa vacuna o infecta fuerte (pide Med. Nv.2).' },
+      { qty: 2, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'green',  name: 'Virus Verde Nv.2',    desc: 'Mutante: atraviesa vacuna o infecta fuerte (pide Med. Nv.2).' },
+      { qty: 2, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'yellow', name: 'Virus Amarillo Nv.2', desc: 'Mutante: atraviesa vacuna o infecta fuerte (pide Med. Nv.2).' },
+      { qty: 1, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'multi',  name: 'Virus Comodín Nv.2',  desc: 'Mutante multicolor: infecta fuerte cualquier órgano o Brazo.' },
+
+      { qty: 2, exp: 'evo', cat: 'treatment', type: 'treatment', color: 'bionic', subtype: 'overtime',       name: 'Horas Extras',        desc: 'Te permite jugar 2 cartas seguidas en este mismo turno.' },
+      { qty: 2, exp: 'evo', cat: 'treatment', type: 'treatment', color: 'bionic', subtype: 'second_opinion', name: 'Segunda Opinión',     desc: 'Intercambia tu mano actual por la de otro jugador.' },
+      { qty: 4, exp: 'evo', cat: 'treatment', type: 'treatment', color: 'bionic', subtype: 'suit',           name: 'Traje de Protección', desc: 'Escudo: protege 1 órgano propio del próximo ataque o virus.' },
+      { qty: 4, exp: 'evo', cat: 'treatment', type: 'treatment', color: 'bionic', subtype: 'quarantine',     name: 'Cuarentena',          desc: 'Aísla y descarta 1 virus en mesa o blinda 1 órgano propio.' },
+
+      // ==================== HALLOWEEN OPCIONAL (12 CARTAS) ====================
+      { qty: 2, exp: 'halloween', cat: 'halloween', type: 'halloween',     color: 'multi', subtype: 'trick_treat',  name: 'Truco o Trato',    desc: 'Roba 1 carta al azar a un rival y le hace descartar otra.' },
+      { qty: 2, exp: 'halloween', cat: 'halloween', type: 'pumpkin_virus', color: 'multi', subtype: 'pumpkin',      name: 'Calabaza Maldita', desc: 'Virus espectral comodín: infecta o extirpa órgano no inmune.' },
+      { qty: 2, exp: 'halloween', cat: 'halloween', type: 'witch_potion',  color: 'multi', subtype: 'potion',       name: 'Pócima de Bruja',  desc: 'Cura cualquier virus (incluso Nv.2) o vacuna un órgano.' },
+      { qty: 2, exp: 'halloween', cat: 'halloween', type: 'halloween',     color: 'multi', subtype: 'boo',          name: 'Susto ¡Bú!',       desc: 'Asusta a un rival y le hace descartar 2 cartas al azar.' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween',     color: 'multi', subtype: 'resurrection', name: 'Resurrección',     desc: 'Rescata el último órgano válido del descarte a tu cuerpo.' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween',     color: 'multi', subtype: 'phantom',      name: 'Fantasma',         desc: 'Roba 1 órgano no inmune rival ignorando escudos.' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween',     color: 'multi', subtype: 'vampire',      name: 'Vampiro',          desc: 'Infecta un órgano sano rival y cura 1 virus tuyo.' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween',     color: 'multi', subtype: 'witch_night',  name: 'Noche de Brujas',  desc: 'Todos los jugadores pasan 1 carta al azar al siguiente.' }
+    ];
+
+    let cardUidCounter = 1;
+    function buildDeck(expEvo, expHalloween) {
+      const deck = [];
+      DECK_BLUEPRINT.forEach(item => {
+        if (item.exp === 'evo' && !expEvo) return;
+        if (item.exp === 'halloween' && !expHalloween) return;
+        for (let i = 0; i < item.qty; i++) {
+          deck.push({
+            id: 'c_' + (cardUidCounter++) + '_' + Math.random().toString(36).slice(2, 6),
+            type: item.type,
+            cat: item.cat,
+            color: item.color,
+            name: item.name,
+            desc: item.desc,
+            subtype: item.subtype || null,
+            expansion: item.exp
+          });
+        }
+      });
+      return shuffle(deck);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getDeckCountForFlags(expEvo, expHalloween) {
+      return 68 + (expEvo ? 33 : 0) + (expHalloween ? 12 : 0);
+    }
+
+    // =========================================================================
+    // 5. RENDERIZADO DE CARTAS Y MOTOR DE ANIMACIONES (#fx-layer)
+    // =========================================================================
+    function getCardThemeClass(card) {
+      if (!card) return 'card-multi';
+      if (card.expansion === 'halloween' || card.type === 'halloween' || card.type === 'pumpkin_virus' || card.type === 'witch_potion') return 'card-halloween';
+      if (card.type === 'treatment') return card.expansion === 'evo' ? 'card-evo-treat' : 'card-treatment';
+      return COLOR_META[card.color]?.cls || 'card-multi';
+    }
+
+    function getExpBadgeHtml(exp) {
+      if (exp === 'evo') return '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/40">EVO 2</span>';
+      if (exp === 'halloween') return '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-orange-500/25 text-orange-200 border border-orange-400/40">HALLOWEEN</span>';
+      return '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-200 border border-amber-400/30">BASE</span>';
+    }
+
+    function renderCardInnerHtml(card, options = {}) {
+      const { svgSize = 'w-14 h-14 sm:w-16 sm:h-16', qtyBadge = null, topRightHtml = '', largeDesc = false } = options;
+      return `
+        <div class="flex items-center justify-between gap-1 px-2 pt-1.5">
+          ${getExpBadgeHtml(card.expansion || card.exp)}
+          ${qtyBadge ? `<span class="px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/50 text-amber-200 font-black text-[10px]">x${qtyBadge}</span>` : topRightHtml}
+        </div>
+        <div class="card-art-frame">
+          ${getCardArtSVG(card, svgSize)}
+        </div>
+        <div class="card-action-box">
+          <div class="${largeDesc ? 'text-sm' : 'text-[10px] sm:text-[11px]'} font-extrabold text-amber-50 leading-tight truncate">${card.name}</div>
+          <div class="${largeDesc ? 'text-xs mt-1 leading-snug' : 'text-[8.5px] sm:text-[9.5px] mt-0.5 leading-tight line-clamp-3'} text-emerald-100/85">${card.desc}</div>
+        </div>
+      `;
+    }
+
+    function getRectOrCenter(el) {
+      if (el && el.getBoundingClientRect) {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) return r;
+      }
+      return { left: window.innerWidth / 2 - 55, top: window.innerHeight / 2 - 80, width: 110, height: 160 };
+    }
+
+    function spawnParticles(rect, colorHex, count = 14) {
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 28 + Math.random() * 48;
+        const size = 5 + Math.random() * 6;
+        p.className = 'fx-particle';
+        p.style.left = cx + 'px';
+        p.style.top = cy + 'px';
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.backgroundColor = colorHex;
+        p.style.boxShadow = `0 0 10px ${colorHex}`;
+        p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 650);
+      }
+    }
+
+    function bumpPile(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('fx-pile-bump');
+      void el.offsetWidth;
+      el.classList.add('fx-pile-bump');
+    }
+
+    function animateFlyingCard(fromRect, toRect, cardData, options = {}) {
+      return new Promise(resolve => {
+        const layer = document.getElementById('fx-layer');
+        if (!layer) { resolve(); return; }
+
+        const {
+          duration = 440,
+          faceDown = false,
+          flipToFace = false,
+          dramaticCenter = false,
+          rotateDeg = 0,
+          scaleEnd = 0.86,
+          delay = 0
+        } = options;
+
+        const w = 114;
+        const h = 168;
+
+        const el = document.createElement('div');
+        el.className = `flying-card ${faceDown ? 'bg-gradient-to-br from-[#0a3629] via-[#062019] to-[#020d0a] border-amber-400/80' : getCardThemeClass(cardData)}`;
+        el.style.width = w + 'px';
+        el.style.height = h + 'px';
+
+        if (faceDown) {
+          // Dorso ornamentado estilo naipe de casino VIP + Bio-Lab
+          el.innerHTML = `
+            <div class="flex-1 m-2 flex flex-col items-center justify-center border border-amber-400/50 rounded-xl bg-black/30 relative overflow-hidden">
+              <div class="absolute inset-1 border border-dashed border-amber-300/30 rounded-lg"></div>
+              <div class="text-xs text-amber-300/80 mb-1">✦</div>
+              <div class="text-3xl drop-shadow">🧬</div>
+              <div class="font-luxe text-[10px] font-black tracking-widest text-amber-200 mt-1">BIO-LAB</div>
+              <div class="text-[8px] tracking-[0.2em] text-emerald-300/80">VIP</div>
+            </div>
+          `;
+        } else {
+          el.innerHTML = renderCardInnerHtml(cardData, { svgSize: 'w-14 h-14' });
+        }
+
+        const startX = fromRect.left + (fromRect.width - w) / 2;
+        const startY = fromRect.top + (fromRect.height - h) / 2;
+        const endX = toRect.left + (toRect.width - w) / 2;
+        const endY = toRect.top + (toRect.height - h) / 2;
+
+        el.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(0.95) rotate(0deg) rotateY(${flipToFace ? 180 : 0}deg)`;
+        el.style.opacity = '0.98';
+        layer.appendChild(el);
+
+        setTimeout(() => {
+          if (dramaticCenter) {
+            const cx = window.innerWidth / 2 - w / 2;
+            const cy = window.innerHeight / 2 - h / 2;
+            el.style.transition = `transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease`;
+            requestAnimationFrame(() => {
+              el.style.transform = `translate3d(${cx}px, ${cy}px, 0) scale(1.32) rotate(-2deg)`;
+            });
+            setTimeout(() => {
+              el.style.transition = `transform 360ms cubic-bezier(0.4, 0, 0.2, 1), opacity 360ms ease`;
+              el.style.transform = `translate3d(${endX}px, ${endY}px, 0) scale(0.42) rotate(18deg)`;
+              el.style.opacity = '0.2';
+              setTimeout(() => { el.remove(); resolve(); }, 370);
+            }, 640);
+          } else {
+            el.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1), opacity ${duration}ms ease`;
+            requestAnimationFrame(() => {
+              el.style.transform = `translate3d(${endX}px, ${endY}px, 0) scale(${scaleEnd}) rotate(${rotateDeg}deg) rotateY(0deg)`;
+              if (scaleEnd < 0.6) el.style.opacity = '0.25';
+            });
+            setTimeout(() => { el.remove(); resolve(); }, duration + 25);
+          }
+        }, delay);
+      });
+    }
+
+    async function animateDrawCards(targetPlayerId, count, drawnCards = []) {
+      const deckRect = getRectOrCenter(document.getElementById('deck-pile-anchor'));
+      const isMe = targetPlayerId === myPlayerId;
+      const targetEl = isMe
+        ? document.getElementById('my-hand-container')
+        : document.querySelector(`[data-rival-id="${targetPlayerId}"]`);
+      const toRect = getRectOrCenter(targetEl);
+
+      const promises = [];
+      for (let i = 0; i < count; i++) {
+        bumpPile('deck-pile-anchor');
+        playSfx('draw');
+        promises.push(animateFlyingCard(deckRect, toRect, drawnCards[i] || null, {
+          duration: 380,
+          faceDown: !isMe,
+          flipToFace: isMe,
+          scaleEnd: isMe ? 1 : 0.45,
+          delay: i * 95
+        }));
+      }
+      await Promise.all(promises);
+    }
+
+    async function animateDiscardCards(sourcePlayerId, cards, cardElements = []) {
+      const discardRect = getRectOrCenter(document.getElementById('discard-pile-anchor'));
+      const fallbackEl = sourcePlayerId === myPlayerId
+        ? document.getElementById('my-hand-container')
+        : document.querySelector(`[data-rival-id="${sourcePlayerId}"]`);
+      const fallbackRect = getRectOrCenter(fallbackEl);
+
+      const promises = cards.map((card, i) => {
+        const fromRect = cardElements[i] ? getRectOrCenter(cardElements[i]) : fallbackRect;
+        playSfx('swoosh');
+        return animateFlyingCard(fromRect, discardRect, card, {
+          duration: 400,
+          rotateDeg: (i % 2 === 0 ? 1 : -1) * (14 + i * 6),
+          scaleEnd: 0.42,
+          delay: i * 85
+        });
+      });
+      await Promise.all(promises);
+      bumpPile('discard-pile-anchor');
+      spawnParticles(discardRect, '#fb7185', 12);
+    }
+
+    async function animateReshuffle() {
+      const discardRect = getRectOrCenter(document.getElementById('discard-pile-anchor'));
+      const deckRect = getRectOrCenter(document.getElementById('deck-pile-anchor'));
+      const jobs = [];
+      for (let i = 0; i < 4; i++) {
+        jobs.push(animateFlyingCard(discardRect, deckRect, null, {
+          duration: 310,
+          faceDown: true,
+          scaleEnd: 0.4,
+          rotateDeg: (i - 1.5) * 12,
+          delay: i * 65
+        }));
+      }
+      await Promise.all(jobs);
+      bumpPile('deck-pile-anchor');
+    }
+
+    // =========================================================================
+    // 6. ESTADO GLOBAL
+    // =========================================================================
+    let appMode = 'lobby';
+    let myPlayerId = 'p_' + Math.random().toString(36).slice(2, 9);
+    let myPlayerName = 'Dr. Jugador';
+    let currentRoomCode = null;
+    let selectedBotCount = 2;
+    let gameState = null;
+
+    let selectedCardIdx = null;
+    let discardMode = false;
+    let discardSelectedIdxs = new Set();
+    let transplantStep = null;
+    let botTimer = null;
+    let isAnimating = false;
+    let lastSeenReactionId = null;
+    let lastSeenAnimId = null;
+    let victoryAnimPlayedForId = null;
+    let victoryTimeouts = [];
+    let confettiRaf = null;
+
+    let modalExpFilter = 'all';
+    let modalCatFilter = 'all';
+
+    // =========================================================================
+    // 7. REGLAS Y UTILIDADES DE LÓGICA
+    // =========================================================================
+    function isColorCompatible(cardColor, organColor) {
+      if (cardColor === 'multi' || organColor === 'multi') return true;
+      return cardColor === organColor;
+    }
+
+    function isOrganHealthy(organ) { return organ.viruses === 0; }
+    function isOrganImmune(organ) { return organ.medicines >= 2; }
+    function isOrganBionic(organ) { return organ.color === 'bionic'; }
+
+    function getHealthyCount(player) {
+      const colors = new Set();
+      player.organs.forEach(o => { if (isOrganHealthy(o)) colors.add(o.color); });
+      return colors.size;
+    }
+
+    function hasOrganColor(player, color, excludeIdx = -1) {
+      return player.organs.some((o, idx) => idx !== excludeIdx && o.color === color);
+    }
+
+    function drawCardsToThree(state, player) {
+      const drawn = [];
+      let reshuffled = false;
+      while (player.hand.length < 3) {
+        if (state.deck.length === 0) {
+          if (state.discard.length === 0) break;
+          state.deck = shuffle(state.discard);
+          state.discard = [];
+          reshuffled = true;
+          addLog(state, '🔄 Se agotó el mazo y se rebarajó el descarte.');
+        }
+        const c = state.deck.pop();
+        player.hand.push(c);
+        drawn.push(c);
+      }
+      return { drawn, reshuffled };
+    }
+
+    function addLog(state, text) {
+      state.logs.unshift({ id: Date.now() + Math.random(), text });
+      if (state.logs.length > 45) state.logs.pop();
+      state.lastAction = text;
+    }
+
+    function checkWinner(state) {
+      for (const p of state.players) {
+        if (getHealthyCount(p) >= 4) {
+          state.winnerId = p.id;
+          state.status = 'finished';
+          addLog(state, `🏆 ¡${p.name} completó 4 órganos sanos y ganó la partida!`);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function advanceTurn(state, keepTurn = false) {
+      if (checkWinner(state)) return;
+      if (keepTurn) return;
+
+      state.extraPlaysRemaining = 0;
+      state.turnCount = (state.turnCount || 0) + 1;
+      state.turnIndex = (state.turnIndex + 1) % state.players.length;
+
+      let safety = 0;
+      while (state.players[state.turnIndex].skipNextTurnToDraw && safety < state.players.length) {
+        const p = state.players[state.turnIndex];
+        p.skipNextTurnToDraw = false;
+        drawCardsToThree(state, p);
+        addLog(state, `🧤 ${p.name} recuperó 3 cartas tras Guante de Látex y pasa turno.`);
+        state.turnIndex = (state.turnIndex + 1) % state.players.length;
+        safety++;
+      }
+    }
+
+    // =========================================================================
+    // 8. VALIDACIÓN DE OBJETIVOS
+    // =========================================================================
+    function canPlayCardOnOrgan(card, actor, targetPlayer, organIdx) {
+      const organ = targetPlayer.organs[organIdx];
+      if (!organ) return false;
+
+      if (card.type === 'virus') {
+        if (isOrganImmune(organ) || isOrganBionic(organ)) return false;
+        return isColorCompatible(card.color, organ.color);
+      }
+      if (card.type === 'evolved_virus') {
+        if (isOrganImmune(organ)) return false;
+        if (isOrganBionic(organ)) return true;
+        return isColorCompatible(card.color, organ.color);
+      }
+      if (card.type === 'pumpkin_virus') {
+        if (isOrganImmune(organ) || isOrganBionic(organ)) return false;
+        return true;
+      }
+      if (card.type === 'medicine') {
+        if (isOrganImmune(organ)) return false;
+        if (isOrganBionic(organ)) return organ.viruses > 0;
+        return isColorCompatible(card.color, organ.color);
+      }
+      if (card.type === 'exp_medicine') {
+        if (isOrganImmune(organ)) return false;
+        if (isOrganBionic(organ)) return organ.viruses > 0;
+        return isColorCompatible(card.color, organ.color);
+      }
+      if (card.type === 'witch_potion') {
+        if (isOrganImmune(organ)) return false;
+        if (isOrganBionic(organ)) return organ.viruses > 0;
+        return true;
+      }
+      if (card.subtype === 'thief' || card.subtype === 'phantom') {
+        if (targetPlayer.id === actor.id) return false;
+        if (isOrganImmune(organ)) return false;
+        return !hasOrganColor(actor, organ.color);
+      }
+      if (card.subtype === 'suit') {
+        if (targetPlayer.id !== actor.id) return false;
+        return !organ.shielded || organ.viruses > 0;
+      }
+      if (card.subtype === 'quarantine') {
+        if (organ.viruses > 0) return true;
+        if (targetPlayer.id === actor.id && !organ.shielded && !isOrganImmune(organ)) return true;
+        return false;
+      }
+      if (card.subtype === 'vampire') {
+        if (targetPlayer.id === actor.id) return false;
+        return organ.viruses === 0 && !isOrganImmune(organ) && !isOrganBionic(organ);
+      }
+      return false;
+    }
+
+    function canTransplantPair(actor, myIdx, rival, rivalIdx) {
+      const myOrg = actor.organs[myIdx];
+      const rivOrg = rival.organs[rivalIdx];
+      if (!myOrg || !rivOrg) return false;
+      if (isOrganImmune(myOrg) || isOrganImmune(rivOrg)) return false;
+      if (hasOrganColor(actor, rivOrg.color, myIdx)) return false;
+      if (hasOrganColor(rival, myOrg.color, rivalIdx)) return false;
+      return true;
+    }
+
+    function isWholeRivalTargetCard(card) {
+      return ['medical_error', 'second_opinion', 'trick_treat', 'boo'].includes(card.subtype);
+    }
+
+    function isInstantCard(card) {
+      return ['contagion', 'latex', 'overtime', 'resurrection', 'witch_night'].includes(card.subtype);
+    }
+
+    // =========================================================================
+    // 9. EJECUCIÓN DE JUGADAS
+    // =========================================================================
+    function executeMove(state, actorId, action) {
+      const actor = state.players.find(p => p.id === actorId);
+      if (!actor || state.status !== 'playing') return null;
+      if (state.players[state.turnIndex].id !== actorId) return null;
+
+      if (action.kind === 'discard') {
+        const idxs = [...action.cardIdxs].sort((a, b) => b - a);
+        if (idxs.length === 0) return null;
+        const discardedCards = [];
+        idxs.forEach(i => {
+          const [removed] = actor.hand.splice(i, 1);
+          if (removed) {
+            state.discard.push(removed);
+            discardedCards.push(removed);
+          }
+        });
+        addLog(state, `🗑️ ${actor.name} botó ${discardedCards.length} carta(s).`);
+        const { drawn, reshuffled } = drawCardsToThree(state, actor);
+        advanceTurn(state, false);
+        return { kind: 'discard', actorId, discardedCards, drawn, reshuffled };
+      }
+
+      const card = actor.hand[action.cardIdx];
+      if (!card) return null;
+      let grantedExtraPlays = 0;
+      let fx = { kind: 'play', actorId, card, targetPlayerId: action.targetPlayerId || null, targetOrganIdx: action.targetOrganIdx ?? null, effectType: 'neutral', extirpated: false };
+
+      const tryBlockOrganShield = (target, organ) => {
+        if (target && target.id !== actor.id && organ && organ.shielded) {
+          organ.shielded = false;
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          addLog(state, `🛡️ ¡El escudo del ${organ.name} de ${target.name} bloqueó ${card.name} de ${actor.name}!`);
+          fx.effectType = 'shield';
+          return true;
+        }
+        return false;
+      };
+
+      if (card.type === 'organ') {
+        if (hasOrganColor(actor, card.color)) return null;
+        actor.hand.splice(action.cardIdx, 1);
+        actor.organs.push({
+          id: card.id, color: card.color, name: card.name,
+          viruses: 0, virusKind: null, medicines: 0, shielded: false
+        });
+        addLog(state, `🫀 ${actor.name} colocó ${card.name}${card.color === 'bionic' ? ' (Inmune a virus Nv.1)' : ''}.`);
+        fx.targetPlayerId = actor.id;
+        fx.targetOrganIdx = actor.organs.length - 1;
+        fx.effectType = 'organ';
+      }
+      else if (card.type === 'virus' || card.type === 'evolved_virus' || card.type === 'pumpkin_virus') {
+        const target = state.players.find(p => p.id === action.targetPlayerId);
+        if (!target || !canPlayCardOnOrgan(card, actor, target, action.targetOrganIdx)) return null;
+        const organ = target.organs[action.targetOrganIdx];
+
+        if (!tryBlockOrganShield(target, organ)) {
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          fx.effectType = 'virus';
+
+          if (card.type === 'evolved_virus') {
+            if (organ.viruses > 0) {
+              target.organs.splice(action.targetOrganIdx, 1);
+              state.discard.push({ id: organ.id, type: 'organ', cat: 'organ', color: organ.color, name: organ.name, desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.', expansion: organ.color === 'bionic' ? 'evo' : 'base' });
+              addLog(state, `💀 ${actor.name} EXTIRPÓ el ${organ.name} de ${target.name} con ${card.name}.`);
+              fx.extirpated = true;
+            } else {
+              organ.medicines = 0;
+              organ.viruses = 1;
+              organ.virusKind = 'evolved';
+              addLog(state, `☣️ ${actor.name} infectó fuertemente el ${organ.name} de ${target.name} con ${card.name}.`);
+            }
+          } else {
+            if (organ.medicines === 1) {
+              organ.medicines = 0;
+              addLog(state, `🦠 ${actor.name} usó ${card.name} y destruyó la vacuna del ${organ.name} de ${target.name}.`);
+            } else if (organ.viruses === 0) {
+              organ.viruses = 1;
+              organ.virusKind = card.type === 'pumpkin_virus' ? 'pumpkin' : 'normal';
+              addLog(state, `🦠 ${actor.name} infectó el ${organ.name} de ${target.name} con ${card.name}.`);
+            } else {
+              target.organs.splice(action.targetOrganIdx, 1);
+              state.discard.push({ id: organ.id, type: 'organ', cat: 'organ', color: organ.color, name: organ.name, desc: 'Colócalo en tu cuerpo. Reúne 4 sanos para ganar.', expansion: organ.color === 'bionic' ? 'evo' : 'base' });
+              addLog(state, `💀 ${actor.name} EXTIRPÓ el ${organ.name} de ${target.name}.`);
+              fx.extirpated = true;
+            }
+          }
+        }
+      }
+      else if (card.type === 'medicine' || card.type === 'exp_medicine' || card.type === 'witch_potion') {
+        const target = state.players.find(p => p.id === action.targetPlayerId);
+        if (!target || !canPlayCardOnOrgan(card, actor, target, action.targetOrganIdx)) return null;
+        const organ = target.organs[action.targetOrganIdx];
+        actor.hand.splice(action.cardIdx, 1);
+        state.discard.push(card);
+
+        if (organ.viruses > 0) {
+          if (card.type === 'medicine' && organ.virusKind === 'evolved') {
+            organ.virusKind = 'normal';
+            fx.effectType = 'heal';
+            addLog(state, `💊 ${actor.name} debilitó el Virus Nv.2 del ${organ.name} de ${target.name} (ahora es Nv.1).`);
+          } else {
+            organ.viruses = 0;
+            organ.virusKind = null;
+            fx.effectType = 'heal';
+            addLog(state, `💉 ${actor.name} curó el ${organ.name} de ${target.name} con ${card.name}.`);
+          }
+        } else if (card.type === 'exp_medicine') {
+          organ.medicines = 2;
+          fx.effectType = 'immune';
+          addLog(state, `🧬🛡️ ${actor.name} INMUNIZÓ de un golpe el ${organ.name} de ${target.name}.`);
+        } else {
+          organ.medicines = Math.min(2, organ.medicines + 1);
+          fx.effectType = organ.medicines === 2 ? 'immune' : 'heal';
+          addLog(state, `💉 ${actor.name} ${organ.medicines === 2 ? 'INMUNIZÓ' : 'vacunó'} el ${organ.name} de ${target.name}.`);
+        }
+      }
+      else if (card.type === 'treatment' || card.type === 'halloween') {
+        fx.dramaticCenter = true;
+
+        if (card.subtype === 'thief' || card.subtype === 'phantom') {
+          const target = state.players.find(p => p.id === action.targetPlayerId);
+          if (!target || !canPlayCardOnOrgan(card, actor, target, action.targetOrganIdx)) return null;
+          const organ = target.organs[action.targetOrganIdx];
+          if (card.subtype === 'phantom' || !tryBlockOrganShield(target, organ)) {
+            const [stolen] = target.organs.splice(action.targetOrganIdx, 1);
+            actor.organs.push(stolen);
+            actor.hand.splice(action.cardIdx, 1);
+            state.discard.push(card);
+            addLog(state, `${card.subtype === 'phantom' ? '👤' : '🕵️'} ${actor.name} usó ${card.name} y robó el ${stolen.name} de ${target.name}.`);
+          }
+        }
+        else if (card.subtype === 'transplant') {
+          const target = state.players.find(p => p.id === action.targetPlayerId);
+          if (!target || !canTransplantPair(actor, action.myOrganIdx, target, action.targetOrganIdx)) return null;
+          const rivOrg = target.organs[action.targetOrganIdx];
+          if (!tryBlockOrganShield(target, rivOrg)) {
+            const myOrg = actor.organs[action.myOrganIdx];
+            actor.organs[action.myOrganIdx] = rivOrg;
+            target.organs[action.targetOrganIdx] = myOrg;
+            actor.hand.splice(action.cardIdx, 1);
+            state.discard.push(card);
+            addLog(state, `🔁 ${actor.name} trasplantó su ${myOrg.name} por el ${rivOrg.name} de ${target.name}.`);
+          }
+        }
+        else if (card.subtype === 'contagion') {
+          let moved = 0;
+          actor.organs.forEach(myOrg => {
+            if (myOrg.viruses > 0) {
+              for (const rival of state.players) {
+                if (rival.id === actor.id) continue;
+                const match = rival.organs.find(ro => ro.viruses === 0 && ro.medicines === 0 && !ro.shielded && !isOrganBionic(ro) && isColorCompatible(myOrg.color, ro.color));
+                if (match) {
+                  match.viruses = 1;
+                  match.virusKind = myOrg.virusKind || 'normal';
+                  myOrg.viruses = 0;
+                  myOrg.virusKind = null;
+                  moved++;
+                  break;
+                }
+              }
+            }
+          });
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          addLog(state, moved > 0 ? `☣️ ${actor.name} usó Contagio y transfirió ${moved} virus.` : `☣️ ${actor.name} jugó Contagio (sin objetivos libres).`);
+        }
+        else if (card.subtype === 'latex') {
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          state.players.forEach(p => {
+            if (p.id !== actor.id) {
+              while (p.hand.length > 0) state.discard.push(p.hand.pop());
+              p.skipNextTurnToDraw = true;
+            }
+          });
+          addLog(state, `🧤 ${actor.name} usó Guante de Látex: todos los rivales descartan su mano.`);
+        }
+        else if (card.subtype === 'medical_error') {
+          const target = state.players.find(p => p.id === action.targetPlayerId);
+          if (!target || target.id === actor.id) return null;
+          const temp = actor.organs;
+          actor.organs = target.organs;
+          target.organs = temp;
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          addLog(state, `⚡ ${actor.name} usó Error Médico e intercambió todo su cuerpo con ${target.name}.`);
+        }
+        else if (card.subtype === 'overtime') {
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          grantedExtraPlays = 2;
+          addLog(state, `⏱️ ${actor.name} activó Horas Extras: ¡puede jugar 2 cartas seguidas ahora!`);
+        }
+        else if (card.subtype === 'second_opinion') {
+          const target = state.players.find(p => p.id === action.targetPlayerId);
+          if (!target || target.id === actor.id) return null;
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          const tmp = actor.hand;
+          actor.hand = target.hand;
+          target.hand = tmp;
+          drawCardsToThree(state, actor);
+          drawCardsToThree(state, target);
+          addLog(state, `🔄 ${actor.name} usó Segunda Opinión e intercambió su mano con ${target.name}.`);
+        }
+        else if (card.subtype === 'suit') {
+          const target = state.players.find(p => p.id === action.targetPlayerId);
+          if (!target || !canPlayCardOnOrgan(card, actor, target, action.targetOrganIdx)) return null;
+          const organ = target.organs[action.targetOrganIdx];
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          if (organ.viruses > 0) {
+            organ.viruses = 0;
+            organ.virusKind = null;
+            organ.shielded = true;
+            addLog(state, `🛡️ ${actor.name} usó Traje de Protección: limpió y blindó su ${organ.name}.`);
+          } else {
+            organ.shielded = true;
+            addLog(state, `🛡️ ${actor.name} protegió su ${organ.name} con Traje de Protección.`);
+          }
+          fx.effectType = 'shield';
+          fx.dramaticCenter = false;
+        }
+        else if (card.subtype === 'quarantine') {
+          const target = state.players.find(p => p.id === action.targetPlayerId);
+          if (!target || !canPlayCardOnOrgan(card, actor, target, action.targetOrganIdx)) return null;
+          const organ = target.organs[action.targetOrganIdx];
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          if (organ.viruses > 0) {
+            organ.viruses = 0;
+            organ.virusKind = null;
+            fx.effectType = 'heal';
+            addLog(state, `🚫 ${actor.name} aplicó Cuarentena y aisló el virus del ${organ.name} de ${target.name}.`);
+          } else {
+            organ.shielded = true;
+            fx.effectType = 'shield';
+            addLog(state, `🚫🛡️ ${actor.name} puso en Cuarentena protectora su ${organ.name}.`);
+          }
+          fx.dramaticCenter = false;
+        }
+        else if (card.subtype === 'trick_treat') {
+          const target = state.players.find(p => p.id === action.targetPlayerId);
+          if (!target || target.id === actor.id) return null;
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          if (target.hand.length > 0) {
+            const rIdx = Math.floor(Math.random() * target.hand.length);
+            actor.hand.push(target.hand.splice(rIdx, 1)[0]);
+          }
+          if (target.hand.length > 0) {
+            const dIdx = Math.floor(Math.random() * target.hand.length);
+            state.discard.push(target.hand.splice(dIdx, 1)[0]);
+          }
+          addLog(state, `🍬 ${actor.name} usó Truco o Trato sobre ${target.name}.`);
+        }
+        else if (card.subtype === 'boo') {
+          const target = state.players.find(p => p.id === action.targetPlayerId);
+          if (!target || target.id === actor.id) return null;
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          let dropped = 0;
+          for (let k = 0; k < 2 && target.hand.length > 0; k++) {
+            const idx = Math.floor(Math.random() * target.hand.length);
+            state.discard.push(target.hand.splice(idx, 1)[0]);
+            dropped++;
+          }
+          addLog(state, `👻 ${actor.name} dio un Susto ¡Bú! a ${target.name} (${dropped} descartadas).`);
+        }
+        else if (card.subtype === 'resurrection') {
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          let foundIdx = -1;
+          for (let i = state.discard.length - 1; i >= 0; i--) {
+            const dc = state.discard[i];
+            if (dc.type === 'organ' && !hasOrganColor(actor, dc.color)) { foundIdx = i; break; }
+          }
+          if (foundIdx !== -1) {
+            const [revived] = state.discard.splice(foundIdx, 1);
+            actor.organs.push({ id: revived.id, color: revived.color, name: revived.name, viruses: 0, virusKind: null, medicines: 0, shielded: false });
+            fx.effectType = 'organ';
+            addLog(state, `🧟 ${actor.name} usó Resurrección y recuperó ${revived.name}.`);
+          } else {
+            addLog(state, `🧟 ${actor.name} jugó Resurrección (sin órganos válidos en descarte).`);
+          }
+        }
+        else if (card.subtype === 'vampire') {
+          const target = state.players.find(p => p.id === action.targetPlayerId);
+          if (!target || !canPlayCardOnOrgan(card, actor, target, action.targetOrganIdx)) return null;
+          const organ = target.organs[action.targetOrganIdx];
+          if (!tryBlockOrganShield(target, organ)) {
+            organ.medicines = 0;
+            organ.viruses = 1;
+            organ.virusKind = 'normal';
+            actor.hand.splice(action.cardIdx, 1);
+            state.discard.push(card);
+            const myInf = actor.organs.find(o => o.viruses > 0);
+            if (myInf) {
+              myInf.viruses = 0;
+              myInf.virusKind = null;
+              addLog(state, `🧛 ${actor.name} usó Vampiro: infectó el ${organ.name} de ${target.name} y curó su ${myInf.name}.`);
+            } else {
+              addLog(state, `🧛 ${actor.name} usó Vampiro e infectó el ${organ.name} de ${target.name}.`);
+            }
+            fx.effectType = 'virus';
+          }
+        }
+        else if (card.subtype === 'witch_night') {
+          actor.hand.splice(action.cardIdx, 1);
+          state.discard.push(card);
+          drawCardsToThree(state, actor);
+          const gifted = state.players.map(p => {
+            if (p.hand.length === 0) return null;
+            const r = Math.floor(Math.random() * p.hand.length);
+            return p.hand.splice(r, 1)[0];
+          });
+          for (let i = 0; i < state.players.length; i++) {
+            const next = state.players[(i + 1) % state.players.length];
+            if (gifted[i]) next.hand.push(gifted[i]);
+          }
+          addLog(state, `🌙 ${actor.name} desató Noche de Brujas: todos pasaron 1 carta al siguiente.`);
+        }
+      }
+
+      const { drawn, reshuffled } = drawCardsToThree(state, actor);
+
+      let keepTurn = false;
+      if (grantedExtraPlays > 0) {
+        state.extraPlaysRemaining = (state.extraPlaysRemaining || 0) + grantedExtraPlays;
+        keepTurn = true;
+      } else if ((state.extraPlaysRemaining || 0) > 1) {
+        state.extraPlaysRemaining -= 1;
+        keepTurn = true;
+      } else {
+        state.extraPlaysRemaining = 0;
+        keepTurn = false;
+      }
+
+      advanceTurn(state, keepTurn);
+      return { ...fx, drawn, reshuffled };
+    }
+
+    // =========================================================================
+    // 10. ORQUESTACIÓN DE ANIMACIÓN + PERSISTENCIA
+    // =========================================================================
+    async function runMoveWithAnimations(actorId, action, preCapturedRects = {}) {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      try {
+        const actor = gameState.players.find(p => p.id === actorId);
+        const cardBefore = action.kind === 'play' ? actor?.hand[action.cardIdx] : null;
+        const discardCardsBefore = action.kind === 'discard'
+          ? action.cardIdxs.map(i => actor?.hand[i]).filter(Boolean)
+          : [];
+
+        const fromRect = preCapturedRects.fromRect || getRectOrCenter(
+          actorId === myPlayerId
+            ? document.querySelector(`[data-hand-idx="${action.cardIdx}"]`) || document.getElementById('my-hand-container')
+            : document.querySelector(`[data-rival-id="${actorId}"]`)
+        );
+
+        let toRect = getRectOrCenter(document.getElementById('discard-pile-anchor'));
+        if (action.kind === 'play' && cardBefore) {
+          if (cardBefore.type === 'organ') {
+            toRect = getRectOrCenter(actorId === myPlayerId ? document.getElementById('my-organs-container') : document.querySelector(`[data-rival-id="${actorId}"]`));
+          } else if (action.targetPlayerId && action.targetOrganIdx !== undefined && action.targetOrganIdx !== null) {
+            const tile = document.querySelector(`.organ-tile[data-owner-id="${action.targetPlayerId}"][data-organ-idx="${action.targetOrganIdx}"]`);
+            toRect = getRectOrCenter(tile || document.querySelector(`[data-rival-id="${action.targetPlayerId}"]`));
+          } else if (action.targetPlayerId) {
+            toRect = getRectOrCenter(document.querySelector(`[data-rival-id="${action.targetPlayerId}"]`));
+          }
+        }
+
+        const result = executeMove(gameState, actorId, action);
+        if (!result) { isAnimating = false; return; }
+
+        clearSelection();
+
+        if (result.kind === 'discard') {
+          await animateDiscardCards(actorId, discardCardsBefore, preCapturedRects.discardEls || []);
+        } else if (result.kind === 'play') {
+          if (result.dramaticCenter) {
+            playSfx('alert');
+            await animateFlyingCard(fromRect, getRectOrCenter(document.getElementById('discard-pile-anchor')), result.card, {
+              dramaticCenter: true
+            });
+            bumpPile('discard-pile-anchor');
+          } else {
+            playSfx('swoosh');
+            await animateFlyingCard(fromRect, toRect, result.card, {
+              duration: 430,
+              rotateDeg: result.effectType === 'virus' ? -10 : 4,
+              scaleEnd: 0.88
+            });
+          }
+
+          if (result.effectType === 'virus') {
+            playSfx('impact');
+            spawnParticles(toRect, '#f43f5e', result.extirpated ? 24 : 16);
+          } else if (result.effectType === 'heal') {
+            playSfx('chime');
+            spawnParticles(toRect, '#34d399', 15);
+          } else if (result.effectType === 'immune' || result.effectType === 'shield') {
+            playSfx('chime');
+            spawnParticles(toRect, '#f5d061', 18);
+          } else if (result.effectType === 'organ') {
+            playSfx('chime');
+            spawnParticles(toRect, COLOR_META[result.card.color]?.hex || '#f5d061', 13);
+          }
+        }
+
+        gameState.lastAnim = {
+          id: Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          kind: result.kind,
+          actorId,
+          card: result.card || null
+        };
+
+        if (appMode === 'online' && currentRoomCode && isCloudReady && currentUser) {
+          lastSeenAnimId = gameState.lastAnim.id;
+          await setDoc(getRoomDocRef(currentRoomCode), gameState);
+        } else {
+          renderAll();
+        }
+
+        if (result.kind === 'play' && result.targetPlayerId && result.targetOrganIdx !== null && !result.extirpated) {
+          const tile = document.querySelector(`.organ-tile[data-owner-id="${result.targetPlayerId}"][data-organ-idx="${result.targetOrganIdx}"]`);
+          if (tile) {
+            const cls = result.effectType === 'virus' ? 'fx-shake'
+              : (result.effectType === 'immune' || result.effectType === 'shield' ? 'fx-immune'
+              : (result.effectType === 'heal' ? 'fx-heal' : 'fx-bounce'));
+            tile.classList.add(cls);
+            setTimeout(() => tile.classList.remove(cls), 760);
+          }
+        }
+
+        if (result.reshuffled) await animateReshuffle();
+        if (result.drawn && result.drawn.length > 0 && gameState.status === 'playing') {
+          await animateDrawCards(actorId, result.drawn.length, result.drawn);
+        }
+      } catch (err) {
+        console.error('Move/Animation error:', err);
+      } finally {
+        isAnimating = false;
+        scheduleBotIfNeeded();
+      }
+    }
+
+    // =========================================================================
+    // 11. SECUENCIA CINEMATOGRÁFICA LENTA DE VICTORIA (~6.8 SEGUNDOS)
+    // =========================================================================
+    function resetVictorySequence() {
+      victoryTimeouts.forEach(t => clearTimeout(t));
+      victoryTimeouts = [];
+      cancelAnimationFrame(confettiRaf);
+      const modal = document.getElementById('victory-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('vic-visible');
+      ['vic-stage-trophy', 'vic-stage-winner', 'vic-stage-actions'].forEach(id => {
+        document.getElementById(id).classList.remove('vic-show');
+      });
+      document.getElementById('victory-organs-row').innerHTML = '';
+    }
+
+    function playSlowVictorySequence(winner, state) {
+      resetVictorySequence();
+      const modal = document.getElementById('victory-modal');
+      const winnerNameEl = document.getElementById('victory-winner-name');
+      const subtitleEl = document.getElementById('victory-subtitle');
+      const organsRow = document.getElementById('victory-organs-row');
+      const summaryBox = document.getElementById('victory-summary-box');
+
+      winnerNameEl.textContent = `GANÓ: ${winner.name}`;
+      subtitleEl.textContent = winner.id === myPlayerId
+        ? '¡Felicidades! Completaste 4 órganos sanos en la Mesa VIP.'
+        : `${winner.name} completó 4 órganos sanos y se lleva la partida.`;
+
+      // 4 órganos sanos ganadores
+      const winningOrgans = winner.organs.filter(o => isOrganHealthy(o)).slice(0, 4);
+      organsRow.innerHTML = winningOrgans.map(o => {
+        const meta = COLOR_META[o.color] || COLOR_META.multi;
+        return `
+          <div class="vic-organ-card rounded-2xl border-2 border-amber-300/80 p-3 flex flex-col items-center justify-between w-24 sm:w-28 shadow-[0_0_24px_rgba(245,208,97,0.35)] ${meta.cls}">
+            <div class="text-[10px] font-extrabold text-amber-100 truncate w-full">${o.name}</div>
+            <div class="my-1.5">${getCardArtSVG({ type: 'organ', color: o.color }, 'w-12 h-12 sm:w-14 sm:h-14')}</div>
+            <span class="text-[9px] font-black px-2 py-0.5 rounded bg-amber-300 text-slate-950">${isOrganImmune(o) ? '🔒 INMUNE' : '✦ SANO'}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Resumen de clasificación
+      const ranking = [...state.players].sort((a, b) => getHealthyCount(b) - getHealthyCount(a));
+      summaryBox.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-amber-200/85 font-bold mb-2">
+          <span>🏆 Clasificación Final</span>
+          <span>Turnos jugados: ${state.turnCount || 1}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+          ${ranking.map((p, idx) => `
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg ${p.id === winner.id ? 'bg-amber-400/15 border border-amber-400/40 text-amber-100 font-bold' : 'bg-black/40 text-emerald-100/75'}">
+              <span>${idx === 0 ? '👑' : `#${idx + 1}`} ${escapeHtml(p.name)}</span>
+              <span>${getHealthyCount(p)}/4 sanos</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // FASE 1 (0s - 1.8s): Oscurecimiento suave + haces dorados + confeti LENTO + fanfarria jazz
+      modal.classList.remove('hidden');
+      requestAnimationFrame(() => modal.classList.add('vic-visible'));
+      startSlowGoldConfetti();
+      jazzEngine.playVictoryJazzFanfare();
+
+      // FASE 2 (1.2s): Trofeo/Corona y ¡VICTORIA!
+      victoryTimeouts.push(setTimeout(() => {
+        document.getElementById('vic-stage-trophy').classList.add('vic-show');
+      }, 1200));
+
+      // FASE 3 (2.4s): Nombre del ganador + aparición escalonada lenta de los 4 órganos (cada 650ms)
+      victoryTimeouts.push(setTimeout(() => {
+        document.getElementById('vic-stage-winner').classList.add('vic-show');
+        const organCards = organsRow.querySelectorAll('.vic-organ-card');
+        organCards.forEach((cardEl, idx) => {
+          victoryTimeouts.push(setTimeout(() => {
+            cardEl.classList.add('vic-show');
+            playSfx('chime');
+          }, 500 + idx * 650));
+        });
+      }, 2400));
+
+      // FASE 4 (5.4s): Resumen y botones
+      victoryTimeouts.push(setTimeout(() => {
+        document.getElementById('vic-stage-actions').classList.add('vic-show');
+      }, 5400));
+    }
+
+    function startSlowGoldConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#f9e08b', '#e5be53', '#d4af37', '#fff4cc', '#34d399', '#fbbf24'];
+
+      const pieces = Array.from({ length: 72 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 5 + Math.random() * 6,
+        h: 8 + Math.random() * 7,
+        vy: 0.65 + Math.random() * 1.15, // Caída deliberadamente LENTA y elegante
+        swayAmp: 0.4 + Math.random() * 0.9,
+        swaySpeed: 0.012 + Math.random() * 0.018,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 1.6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        isSparkle: Math.random() < 0.3
+      }));
+
+      function loop() {
+        if (document.getElementById('victory-modal').classList.contains('hidden')) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.phase += p.swaySpeed;
+          p.y += p.vy;
+          p.x += Math.sin(p.phase) * p.swayAmp;
+          p.rot += p.vRot;
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = 0.85;
+          if (p.isSparkle) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+        });
+        confettiRaf = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // =========================================================================
+    // 12. INTELIGENCIA ARTIFICIAL DE BOTS
+    // =========================================================================
+    function computeBotAction(state, bot) {
+      for (let i = 0; i < bot.hand.length; i++) {
+        const c = bot.hand[i];
+        if (c.type === 'organ' && !hasOrganColor(bot, c.color)) return { kind: 'play', cardIdx: i };
+      }
+      for (let i = 0; i < bot.hand.length; i++) {
+        const c = bot.hand[i];
+        if (['medicine', 'exp_medicine', 'witch_potion'].includes(c.type) || ['quarantine', 'suit'].includes(c.subtype)) {
+          const infIdx = bot.organs.findIndex((o, idx) => o.viruses > 0 && canPlayCardOnOrgan(c, bot, bot, idx));
+          if (infIdx !== -1) return { kind: 'play', cardIdx: i, targetPlayerId: bot.id, targetOrganIdx: infIdx };
+        }
+      }
+      for (let i = 0; i < bot.hand.length; i++) {
+        const c = bot.hand[i];
+        if (c.subtype === 'overtime') return { kind: 'play', cardIdx: i };
+        if (c.subtype === 'resurrection' && state.discard.some(dc => dc.type === 'organ' && !hasOrganColor(bot, dc.color))) {
+          return { kind: 'play', cardIdx: i };
+        }
+      }
+      for (let i = 0; i < bot.hand.length; i++) {
+        const c = bot.hand[i];
+        if (['medicine', 'exp_medicine', 'witch_potion'].includes(c.type) || ['suit', 'quarantine'].includes(c.subtype)) {
+          const healthyIdx = bot.organs.findIndex((o, idx) => o.viruses === 0 && !isOrganImmune(o) && canPlayCardOnOrgan(c, bot, bot, idx));
+          if (healthyIdx !== -1) return { kind: 'play', cardIdx: i, targetPlayerId: bot.id, targetOrganIdx: healthyIdx };
+        }
+      }
+      const rivals = state.players.filter(p => p.id !== bot.id).sort((a, b) => getHealthyCount(b) - getHealthyCount(a));
+      for (let i = 0; i < bot.hand.length; i++) {
+        const c = bot.hand[i];
+        if (['virus', 'evolved_virus', 'pumpkin_virus'].includes(c.type) || ['thief', 'phantom', 'vampire'].includes(c.subtype)) {
+          for (const riv of rivals) {
+            const tIdx = riv.organs.findIndex((_, idx) => canPlayCardOnOrgan(c, bot, riv, idx));
+            if (tIdx !== -1) return { kind: 'play', cardIdx: i, targetPlayerId: riv.id, targetOrganIdx: tIdx };
+          }
+        }
+        if (['boo', 'trick_treat'].includes(c.subtype) && rivals[0] && rivals[0].hand.length > 0) {
+          return { kind: 'play', cardIdx: i, targetPlayerId: rivals[0].id };
+        }
+        if (c.subtype === 'medical_error' && rivals[0] && getHealthyCount(rivals[0]) > getHealthyCount(bot)) {
+          return { kind: 'play', cardIdx: i, targetPlayerId: rivals[0].id };
+        }
+        if (c.subtype === 'latex' || c.subtype === 'witch_night') return { kind: 'play', cardIdx: i };
+      }
+      return { kind: 'discard', cardIdxs: bot.hand.length >= 2 ? [0, 1] : [0] };
+    }
+
+    function scheduleBotIfNeeded() {
+      clearTimeout(botTimer);
+      if (!gameState || gameState.status !== 'playing' || isAnimating) return;
+      const current = gameState.players[gameState.turnIndex];
+      if (!current || !current.isBot) return;
+      if (appMode === 'online' && gameState.hostId !== myPlayerId) return;
+
+      botTimer = setTimeout(async () => {
+        if (!gameState || gameState.status !== 'playing' || isAnimating) return;
+        const active = gameState.players[gameState.turnIndex];
+        if (!active || !active.isBot) return;
+        const action = computeBotAction(gameState, active);
+        await runMoveWithAnimations(active.id, action);
+      }, 950);
+    }
+
+    // =========================================================================
+    // 13. CREACIÓN Y GESTIÓN DE SALAS
+    // =========================================================================
+    function createInitialGameState(playersList, expEvo, expHalloween, hostId, code = null, pin = '') {
+      const deck = buildDeck(expEvo, expHalloween);
+      const players = playersList.map(p => ({
+        id: p.id, name: p.name, isBot: !!p.isBot,
+        organs: [], hand: [], skipNextTurnToDraw: false
+      }));
+
+      const state = {
+        matchId: 'm_' + Date.now(),
+        code, pin, hostId, status: 'playing',
+        expEvo, expHalloween,
+        deck, discard: [], players,
+        turnIndex: 0, turnCount: 1,
+        extraPlaysRemaining: 0,
+        winnerId: null,
+        lastAction: `Partida iniciada (${deck.length} cartas). ¡Completa 4 órganos sanos!`,
+        logs: [{ id: Date.now(), text: `🧪 Partida VIP iniciada con ${deck.length} cartas.` }],
+        lastReaction: null, lastAnim: null
+      };
+
+      state.players.forEach(p => drawCardsToThree(state, p));
+      return state;
+    }
+
+    function startLocalGame() {
+      const nameInput = document.getElementById('player-name-input').value.trim();
+      myPlayerName = nameInput || 'Dr. Jugador';
+      const expEvo = document.getElementById('local-exp-evo').checked;
+      const expHalloween = document.getElementById('local-exp-halloween').checked;
+
+      const botNames = ['Bot Pasteur', 'Bot Curie', 'Bot Fleming'];
+      const players = [{ id: myPlayerId, name: myPlayerName, isBot: false }];
+      for (let i = 0; i < selectedBotCount; i++) {
+        players.push({ id: 'bot_' + i, name: botNames[i], isBot: true });
+      }
+
+      appMode = 'local';
+      currentRoomCode = null;
+      victoryAnimPlayedForId = null;
+      resetVictorySequence();
+      gameState = createInitialGameState(players, expEvo, expHalloween, myPlayerId);
+      showScreen('screen-game');
+      renderAll();
+      scheduleBotIfNeeded();
+    }
+
+    async function createOnlineRoom() {
+      if (!isCloudReady || !currentUser) {
+        showToast('La nube no está configurada aún. Usa Práctica Rápida vs Bots.', 'warn');
+        return;
+      }
+      const nameInput = document.getElementById('player-name-input').value.trim();
+      myPlayerName = nameInput || 'Dr. Anfitrión';
+      const pin = document.getElementById('create-pin-input').value.trim();
+      const code = 'LAB-' + Math.floor(100 + Math.random() * 900);
+
+      const lobbyState = {
+        matchId: 'w_' + Date.now(),
+        code, pin, hostId: myPlayerId, status: 'waiting',
+        expEvo: true, expHalloween: false,
+        players: [{ id: myPlayerId, name: myPlayerName, isBot: false }],
+        deck: [], discard: [], turnIndex: 0, turnCount: 1, extraPlaysRemaining: 0, winnerId: null,
+        lastAction: 'Sala creada.', logs: [], lastReaction: null, lastAnim: null
+      };
+
+      try {
+        await setDoc(getRoomDocRef(code), lobbyState);
+        appMode = 'online';
+        currentRoomCode = code;
+        subscribeToRoom(code);
+        showToast(`Sala ${code} creada. ¡Comparte el código!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo crear la sala online.', 'error');
+      }
+    }
+
+    async function joinOnlineRoom() {
+      if (!isCloudReady || !currentUser) {
+        showToast('La nube no está configurada aún. Usa Práctica Rápida vs Bots.', 'warn');
+        return;
+      }
+      const nameInput = document.getElementById('player-name-input').value.trim();
+      myPlayerName = nameInput || 'Dr. Invitado';
+      const code = document.getElementById('join-code-input').value.trim().toUpperCase();
+      const pin = document.getElementById('join-pin-input').value.trim();
+      if (!code) { showToast('Ingresa el código de la sala.', 'warn'); return; }
+
+      try {
+        const snap = await getDoc(getRoomDocRef(code));
+        if (!snap.exists()) { showToast('No existe ninguna sala con ese código.', 'error'); return; }
+        const data = snap.data();
+        if (data.pin && data.pin !== pin) { showToast('PIN incorrecto.', 'error'); return; }
+        if (data.status !== 'waiting') { showToast('Esta partida ya comenzó.', 'warn'); return; }
+        if (data.players.length >= 6) { showToast('La sala está llena (máx. 6).', 'warn'); return; }
+
+        if (!data.players.some(p => p.id === myPlayerId)) {
+          data.players.push({ id: myPlayerId, name: myPlayerName, isBot: false });
+          await updateDoc(getRoomDocRef(code), { players: data.players });
+        }
+        appMode = 'online';
+        currentRoomCode = code;
+        subscribeToRoom(code);
+      } catch (err) {
+        console.error(err);
+        showToast('Error al unirse a la sala.', 'error');
+      }
+    }
+
+    function subscribeToRoom(code) {
+      if (roomUnsubscribe) roomUnsubscribe();
+      roomUnsubscribe = onSnapshot(
+        getRoomDocRef(code),
+        (snap) => {
+          if (!snap.exists()) { showToast('La sala fue cerrada.', 'warn'); leaveToLobby(); return; }
+          gameState = snap.data();
+
+          if (gameState.lastReaction && gameState.lastReaction.id !== lastSeenReactionId) {
+            lastSeenReactionId = gameState.lastReaction.id;
+            if (!gameState.lastReaction.id.endsWith(myPlayerId)) {
+              spawnFloatingReaction(gameState.lastReaction.emoji, gameState.lastReaction.sender);
+            }
+          }
+
+          if (gameState.lastAnim && gameState.lastAnim.id !== lastSeenAnimId) {
+            lastSeenAnimId = gameState.lastAnim.id;
+            if (gameState.lastAnim.actorId !== myPlayerId && gameState.status === 'playing' && gameState.lastAnim.card) {
+              const rivalEl = document.querySelector(`[data-rival-id="${gameState.lastAnim.actorId}"]`);
+              const discardRect = getRectOrCenter(document.getElementById('discard-pile-anchor'));
+              animateFlyingCard(getRectOrCenter(rivalEl), discardRect, gameState.lastAnim.card, { duration: 420, scaleEnd: 0.55 });
+              playSfx('swoosh');
+            }
+          }
+
+          if (gameState.status === 'waiting') {
+            showScreen('screen-room-lobby');
+            renderRoomLobby();
+          } else {
+            showScreen('screen-game');
+            renderAll();
+            scheduleBotIfNeeded();
+          }
+        },
+        (err) => { console.error(err); showToast('Se perdió la conexión con la sala.', 'error'); }
+      );
+    }
+
+    function leaveToLobby() {
+      clearTimeout(botTimer);
+      if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
+      appMode = 'lobby';
+      currentRoomCode = null;
+      gameState = null;
+      victoryAnimPlayedForId = null;
+      clearSelection();
+      resetVictorySequence();
+      showScreen('screen-lobby');
+    }
+
+    // =========================================================================
+    // 14. RENDERIZADO DE UI Y VISOR FILTRABLE DE MAZO
+    // =========================================================================
+    function showScreen(id) {
+      ['screen-lobby', 'screen-room-lobby', 'screen-game'].forEach(s => {
+        document.getElementById(s).classList.toggle('hidden', s !== id);
+      });
+    }
+
+    function updateLobbyDeckCounters() {
+      const evo = document.getElementById('local-exp-evo').checked;
+      const hal = document.getElementById('local-exp-halloween').checked;
+      const total = getDeckCountForFlags(evo, hal);
+      document.getElementById('lobby-total-cards-pill').textContent = total;
+      document.getElementById('lobby-total-cards-text').textContent = `${total} cartas`;
+      document.getElementById('lobby-badge-evo').classList.toggle('opacity-35', !evo);
+      document.getElementById('lobby-badge-hal').classList.toggle('opacity-35', !hal);
+    }
+
+    function openCardZoom(card) {
+      const container = document.getElementById('card-zoom-container');
+      container.innerHTML = `
+        <div class="game-card w-full min-h-[348px] ${getCardThemeClass(card)}">
+          ${renderCardInnerHtml(card, { svgSize: 'w-32 h-32', largeDesc: true })}
+        </div>
+      `;
+      document.getElementById('card-zoom-modal').classList.remove('hidden');
+    }
+
+    function renderDeckModal() {
+      const body = document.getElementById('deck-modal-body');
+      const catTabs = document.getElementById('deck-cat-tabs');
+
+      document.querySelectorAll('.deck-exp-tab').forEach(tab => {
+        const active = tab.dataset.exp === modalExpFilter;
+        tab.className = active
+          ? 'deck-exp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/45'
+          : 'deck-exp-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-black/45 text-slate-300 border border-emerald-900 hover:border-amber-500/40';
+      });
+      document.querySelectorAll('.deck-cat-tab').forEach(tab => {
+        const active = tab.dataset.cat === modalCatFilter;
+        tab.className = active
+          ? 'deck-cat-tab px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+          : 'deck-cat-tab px-2.5 py-1 rounded-md text-[11px] font-bold bg-black/45 text-slate-300 border border-emerald-900 hover:border-emerald-500/40';
+      });
+
+      catTabs.classList.toggle('hidden', modalExpFilter === 'rules');
+
+      if (modalExpFilter === 'rules') {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/35 text-amber-50">
+            <b class="text-amber-300">🎯 Objetivo:</b> Reúne <b>4 órganos sanos de distinto tipo/color</b> (el Cuerpo Completo Multicolor y el Brazo Mecánico cuentan como tipos distintos). Vacunados e inmunes cuentan como sanos.
+          </div>
+          <div class="p-3.5 rounded-xl bg-black/45 border border-amber-500/20 text-emerald-100/85 space-y-2">
+            <div><b class="text-amber-200">🔄 En tu turno:</b> Juega 1 carta de tu mano o usa <b>Modo Descartar</b> para botar 1 a 3 cartas. Luego robas hasta tener 3.</div>
+            <div><b class="text-cyan-200">🧬 Evolución 2 (33 cartas · Total 101 con Base):</b>
+              <ul class="list-disc pl-5 mt-1 space-y-1">
+                <li><b>Brazo Mecánico (Plomo):</b> Inmune a Virus Nv.1; solo puede ser infectado por Virus Nv.2.</li>
+                <li><b>Virus Nv.2:</b> Atraviesa 1 vacuna e infecta fuerte (exige Med. Nv.2 o 2 curas Nv.1).</li>
+                <li><b>Medicina Nv.2:</b> Elimina virus Nv.1/Nv.2 o inmuniza directo un órgano sano.</li>
+                <li><b>Traje de Protección:</b> Coloca escudo en 1 órgano propio que bloquea el próximo virus o robo.</li>
+                <li><b>Cuarentena:</b> Aísla y descarta 1 virus en mesa o blinda 1 órgano propio.</li>
+                <li><b>Horas Extras:</b> Permite jugar 2 cartas seguidas en este mismo turno.</li>
+                <li><b>Segunda Opinión:</b> Intercambia tu mano actual con la de otro jugador.</li>
+              </ul>
+            </div>
+            <div><b class="text-orange-300">🎃 Halloween (12 cartas opcional):</b> Calabaza Maldita, Pócima de Bruja, Fantasma, Vampiro, Resurrección, Susto ¡Bú!, Truco o Trato y Noche de Brujas.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const items = DECK_BLUEPRINT.filter(i => {
+        if (modalExpFilter !== 'all' && i.exp !== modalExpFilter) return false;
+        if (modalCatFilter !== 'all' && i.cat !== modalCatFilter) return false;
+        return true;
+      });
+      const sum = items.reduce((acc, i) => acc + i.qty, 0);
+
+      body.innerHTML = `
+        <div class="text-xs text-emerald-100/75">Mostrando <b class="text-amber-300">${sum} cartas</b> (${items.length} tipos distintos):</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          ${items.map(item => `
+            <div class="game-card min-h-[196px] ${getCardThemeClass(item)}">
+              ${renderCardInnerHtml(item, { svgSize: 'w-16 h-16', qtyBadge: item.qty })}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderRoomLobby() {
+      if (!gameState) return;
+      const isHost = gameState.hostId === myPlayerId;
+      document.getElementById('lobby-room-code').textContent = gameState.code;
+      document.getElementById('lobby-pin-badge').classList.toggle('hidden', !gameState.pin);
+      document.getElementById('lobby-player-count').textContent = gameState.players.length;
+      document.getElementById('online-total-cards').textContent = getDeckCountForFlags(gameState.expEvo, gameState.expHalloween);
+
+      document.getElementById('lobby-players-list').innerHTML = gameState.players.map(p => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-black/45 border border-amber-500/20">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${p.isBot ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-200'}">${p.isBot ? '🤖' : '🧪'}</span>
+            <div>
+              <div class="text-sm font-bold text-white">${escapeHtml(p.name)} ${p.id === myPlayerId ? '<span class="text-amber-300 text-xs">(Tú)</span>' : ''}</div>
+              <div class="text-[11px] text-emerald-100/65">${p.id === gameState.hostId ? 'Anfitrión' : (p.isBot ? 'Bot IA' : 'Conectado')}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const evoCb = document.getElementById('online-exp-evo');
+      const halCb = document.getElementById('online-exp-halloween');
+      evoCb.checked = !!gameState.expEvo;
+      halCb.checked = !!gameState.expHalloween;
+      evoCb.disabled = !isHost;
+      halCb.disabled = !isHost;
+
+      document.getElementById('btn-fill-bots').classList.toggle('hidden', !isHost || gameState.players.length >= 4);
+      document.getElementById('btn-start-online-game').classList.toggle('hidden', !isHost);
+      document.getElementById('waiting-host-msg').classList.toggle('hidden', isHost);
+      document.getElementById('lobby-host-hint').textContent = isHost ? 'Tú eres el anfitrión' : 'Solo el anfitrión puede cambiar';
+    }
+
+    function renderAll() {
+      if (!gameState) return;
+      const me = gameState.players.find(p => p.id === myPlayerId) || gameState.players[0];
+      const activePlayer = gameState.players[gameState.turnIndex];
+      const isMyTurn = activePlayer && activePlayer.id === me.id && gameState.status === 'playing';
+      const selectedCard = (selectedCardIdx !== null && isMyTurn) ? me.hand[selectedCardIdx] : null;
+
+      // HUD
+      const turnBadge = document.getElementById('hud-turn-badge');
+      if (gameState.status === 'finished') {
+        turnBadge.textContent = '✦ Partida Finalizada';
+        turnBadge.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-amber-400/25 border border-amber-300/60 text-amber-200';
+      } else if (isMyTurn) {
+        turnBadge.textContent = '✦ Tu Turno';
+        turnBadge.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-amber-400/25 border border-amber-300/60 text-amber-200';
+      } else {
+        turnBadge.textContent = `⏳ Turno de ${activePlayer.name}`;
+        turnBadge.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-black/50 border border-emerald-800 text-emerald-100/80';
+      }
+
+      const extraBadge = document.getElementById('hud-extra-plays-badge');
+      if (isMyTurn && (gameState.extraPlaysRemaining || 0) > 0) {
+        extraBadge.textContent = `⏱️ ${gameState.extraPlaysRemaining} jugada(s) extra`;
+        extraBadge.classList.remove('hidden');
+      } else {
+        extraBadge.classList.add('hidden');
+      }
+
+      document.getElementById('hud-last-action').textContent = gameState.lastAction || '';
+      document.getElementById('hud-deck-count').textContent = gameState.deck.length;
+      document.getElementById('hud-discard-count').textContent = gameState.discard.length;
+
+      const roomPill = document.getElementById('hud-room-pill');
+      if (appMode === 'online' && gameState.code) {
+        roomPill.textContent = gameState.code;
+        roomPill.classList.remove('hidden');
+      } else {
+        roomPill.classList.add('hidden');
+      }
+
+      // Historial
+      document.getElementById('log-list').innerHTML = gameState.logs.map(l => `
+        <div class="p-2.5 rounded-xl bg-black/45 border border-amber-500/15 text-emerald-100/85">${escapeHtml(l.text)}</div>
+      `).join('');
+
+      // Rivales
+      const rivals = gameState.players.filter(p => p.id !== me.id);
+      document.getElementById('rivals-grid').innerHTML = rivals.map(r => {
+        const isTurn = activePlayer.id === r.id && gameState.status === 'playing';
+        const healthy = getHealthyCount(r);
+        const canTargetWhole = isMyTurn && selectedCard && isWholeRivalTargetCard(selectedCard);
+
+        return `
+          <div data-rival-id="${r.id}" class="rival-panel rounded-2xl p-3 glass-luxe transition ${isTurn ? 'border-amber-300/85 shadow-[0_0_24px_rgba(245,208,97,0.2)]' : ''} ${canTargetWhole ? 'valid-target' : ''}">
+            <div class="flex items-center justify-between gap-1 mb-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-sm">${r.isBot ? '🤖' : '🧪'}</span>
+                <span class="font-bold text-xs sm:text-sm text-amber-50 truncate">${escapeHtml(r.name)}</span>
+                ${r.skipNextTurnToDraw ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold">🧤</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200">${healthy}/4</span>
+                <span class="text-[11px] text-amber-200/75">🃏${r.hand.length}</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 min-h-[76px]">
+              ${r.organs.length === 0
+                ? '<div class="w-full flex items-center justify-center text-[11px] text-emerald-100/45 border border-dashed border-amber-500/20 rounded-xl py-4">Sin órganos aún</div>'
+                : r.organs.map((o, oIdx) => renderOrganTile(o, r, oIdx, me, selectedCard, isMyTurn, true)).join('')
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Mi cuerpo
+      document.getElementById('my-body-title').textContent = `Tu Cuerpo · ${me.name}`;
+      document.getElementById('my-healthy-count').textContent = `${getHealthyCount(me)}/4 sanos`;
+
+      const myOrgansEl = document.getElementById('my-organs-container');
+      let myOrgansHtml = me.organs.map((o, oIdx) => renderOrganTile(o, me, oIdx, me, selectedCard, isMyTurn, false)).join('');
+      const canPlaceOrgan = isMyTurn && selectedCard && selectedCard.type === 'organ' && !hasOrganColor(me, selectedCard.color);
+
+      if (canPlaceOrgan) {
+        myOrgansHtml += `
+          <button id="btn-place-organ-slot" class="valid-target min-w-[94px] sm:min-w-[108px] rounded-xl border-2 border-dashed border-amber-300 bg-amber-400/15 flex flex-col items-center justify-center p-2.5 text-amber-100 font-bold text-xs gap-1">
+            <span class="text-xl">+</span>
+            <span>Colocar aquí</span>
+          </button>
+        `;
+      } else if (me.organs.length === 0) {
+        myOrgansHtml = '<div class="w-full flex items-center justify-center text-xs text-emerald-100/50 border border-dashed border-amber-500/20 rounded-xl py-7">Tu cuerpo está vacío. Juega una carta de Órgano para comenzar.</div>';
+      }
+      myOrgansEl.innerHTML = myOrgansHtml;
+
+      renderActionBanner(me, selectedCard, isMyTurn);
+
+      // Mi mano
+      document.getElementById('my-hand-container').innerHTML = me.hand.map((c, idx) => {
+        const isSel = !discardMode && selectedCardIdx === idx;
+        const isDiscSel = discardMode && discardSelectedIdxs.has(idx);
+        return `
+          <button data-hand-idx="${idx}" class="game-card hand-card hand-card-size text-left ${getCardThemeClass(c)} ${isSel ? 'selected' : ''} ${isDiscSel ? 'discard-selected' : ''} ${!isMyTurn ? 'opacity-75' : ''}">
+            ${renderCardInnerHtml(c, {
+              svgSize: 'w-12 h-12 sm:w-14 sm:h-14',
+              topRightHtml: isDiscSel ? '<span class="text-[10px] font-black text-rose-400">✓ BOTAR</span>' : ''
+            })}
+          </button>
+        `;
+      }).join('');
+
+      const btnDiscardMode = document.getElementById('btn-toggle-discard-mode');
+      const btnConfirmDiscard = document.getElementById('btn-confirm-discard');
+      btnDiscardMode.disabled = !isMyTurn;
+      btnDiscardMode.classList.toggle('opacity-40', !isMyTurn);
+      btnDiscardMode.textContent = discardMode ? '✕ Cancelar descarte' : '🗑️ Modo Descartar';
+      btnConfirmDiscard.classList.toggle('hidden', !discardMode);
+      btnConfirmDiscard.textContent = `Botar seleccionadas (${discardSelectedIdxs.size})`;
+
+      // Disparo de la secuencia cinematográfica LENTA de victoria (una sola vez por partida)
+      if (gameState.status === 'finished' && gameState.winnerId) {
+        const winKey = (gameState.matchId || 'm') + '_' + gameState.winnerId;
+        if (victoryAnimPlayedForId !== winKey) {
+          victoryAnimPlayedForId = winKey;
+          const winner = gameState.players.find(p => p.id === gameState.winnerId);
+          if (winner) playSlowVictorySequence(winner, gameState);
+        }
+      } else {
+        resetVictorySequence();
+      }
+
+      bindDynamicGameListeners();
+    }
+
+    function renderOrganTile(organ, owner, oIdx, me, selectedCard, isMyTurn, compact) {
+      const meta = COLOR_META[organ.color] || COLOR_META.multi;
+      const immune = isOrganImmune(organ);
+      const bionic = isOrganBionic(organ);
+      const infected = organ.viruses > 0;
+      const vaccinated = organ.medicines === 1;
+
+      let isValidTarget = false;
+      if (isMyTurn && selectedCard) {
+        if (selectedCard.subtype === 'transplant') {
+          if (!transplantStep && owner.id === me.id && !immune) isValidTarget = true;
+          if (transplantStep && owner.id !== me.id && canTransplantPair(me, transplantStep.myOrganIdx, owner, oIdx)) isValidTarget = true;
+        } else {
+          isValidTarget = canPlayCardOnOrgan(selectedCard, me, owner, oIdx);
+        }
+      }
+
+      const isTransplantChosen = transplantStep && owner.id === me.id && transplantStep.myOrganIdx === oIdx;
+
+      let statusBadge = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200">SANO</span>`;
+      if (infected) {
+        const lbl = organ.virusKind === 'evolved' ? '☣️ NV.2' : (organ.virusKind === 'pumpkin' ? '🎃 MALDITO' : '🦠 INFECT.');
+        statusBadge = `<span class="virus-badge-pulse text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-500 text-white">${lbl}</span>`;
+      } else if (immune) {
+        statusBadge = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-300 text-slate-950">🔒 INMUNE</span>`;
+      } else if (bionic) {
+        statusBadge = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-300 text-slate-950">⚙️ BIÓNICO</span>`;
+      } else if (vaccinated) {
+        statusBadge = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/30 text-sky-200">💉 VACUNA</span>`;
+      }
+
+      return `
+        <button data-owner-id="${owner.id}" data-organ-idx="${oIdx}"
+          class="organ-tile relative rounded-xl border p-2 flex flex-col items-center justify-between text-center transition ${meta.cls} ${immune ? 'immune-aura' : ''} ${organ.shielded ? 'shield-aura' : ''} ${isValidTarget ? 'valid-target' : ''} ${isTransplantChosen ? 'ring-2 ring-amber-300 scale-105' : ''} ${compact ? 'min-w-[80px] sm:min-w-[88px]' : 'min-w-[94px] sm:min-w-[108px]'}">
+          ${organ.shielded ? '<span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-cyan-400 text-slate-950 text-xs font-black flex items-center justify-center shadow-md" title="Escudo activo">🛡️</span>' : ''}
+          <div class="text-[10px] font-extrabold text-white/95 truncate w-full">${organ.name}</div>
+          <div class="my-1">${getCardArtSVG({ type: 'organ', color: organ.color }, compact ? 'w-10 h-10' : 'w-12 h-12')}</div>
+          <div>${statusBadge}</div>
+        </button>
+      `;
+    }
+
+    function renderActionBanner(me, selectedCard, isMyTurn) {
+      const textEl = document.getElementById('action-banner-text');
+      const btnsEl = document.getElementById('action-banner-buttons');
+      const bannerEl = document.getElementById('action-banner');
+      btnsEl.innerHTML = '';
+      bannerEl.classList.remove('valid-target');
+
+      if (!isMyTurn) {
+        const active = gameState.players[gameState.turnIndex];
+        textEl.innerHTML = `⏳ Esperando jugada de <b class="text-amber-300">${escapeHtml(active.name)}</b>...`;
+        return;
+      }
+      if (discardMode) {
+        textEl.innerHTML = `🗑️ <b>Modo Descartar:</b> Toca 1, 2 o 3 cartas de tu mano y pulsa <b>Botar seleccionadas</b>.`;
+        return;
+      }
+      if (!selectedCard) {
+        textEl.innerHTML = `✦ <b>Tu turno:</b> Toca una carta para ver objetivos válidos, o usa <b>Modo Descartar</b>.`;
+        return;
+      }
+
+      if (selectedCard.subtype === 'transplant') {
+        textEl.innerHTML = transplantStep
+          ? `🔁 <b>Trasplante (2/2):</b> Ahora toca el órgano rival que quieres intercambiar.`
+          : `🔁 <b>Trasplante (1/2):</b> Toca primero uno de <b>tus órganos</b> (no inmune).`;
+      } else {
+        textEl.innerHTML = `✨ <b class="text-amber-200">${selectedCard.name}:</b> ${selectedCard.desc}`;
+      }
+
+      let btnsHtml = `<button id="btn-zoom-selected" class="px-2.5 py-1.5 rounded-lg bg-black/55 hover:bg-black border border-amber-500/35 text-amber-100 text-xs font-bold transition" title="Ver carta en grande">🔍 Detalle</button>`;
+      if (isInstantCard(selectedCard)) {
+        bannerEl.classList.add('valid-target');
+        btnsHtml += `<button id="btn-apply-instant" class="btn-gold px-3.5 py-1.5 rounded-lg font-black text-xs transition">⚡ Aplicar ahora</button>`;
+      }
+      btnsEl.innerHTML = btnsHtml;
+    }
+
+    function clearSelection() {
+      selectedCardIdx = null;
+      discardMode = false;
+      discardSelectedIdxs.clear();
+      transplantStep = null;
+    }
+
+    // =========================================================================
+    // 15. EVENTOS DE MESA
+    // =========================================================================
+    function bindDynamicGameListeners() {
+      const me = gameState.players.find(p => p.id === myPlayerId) || gameState.players[0];
+      const isMyTurn = gameState.players[gameState.turnIndex].id === me.id && gameState.status === 'playing';
+
+      document.querySelectorAll('[data-hand-idx]').forEach(btn => {
+        btn.onclick = () => {
+          if (!isMyTurn || isAnimating) return;
+          const idx = Number(btn.dataset.handIdx);
+          if (discardMode) {
+            if (discardSelectedIdxs.has(idx)) discardSelectedIdxs.delete(idx);
+            else discardSelectedIdxs.add(idx);
+            renderAll();
+            return;
+          }
+          transplantStep = null;
+          selectedCardIdx = (selectedCardIdx === idx) ? null : idx;
+          renderAll();
+        };
+      });
+
+      const zoomBtn = document.getElementById('btn-zoom-selected');
+      if (zoomBtn && selectedCardIdx !== null && me.hand[selectedCardIdx]) {
+        zoomBtn.onclick = () => openCardZoom(me.hand[selectedCardIdx]);
+      }
+
+      const placeBtn = document.getElementById('btn-place-organ-slot');
+      if (placeBtn) {
+        placeBtn.onclick = async () => {
+          if (!isMyTurn || selectedCardIdx === null || isAnimating) return;
+          const fromEl = document.querySelector(`[data-hand-idx="${selectedCardIdx}"]`);
+          await runMoveWithAnimations(me.id, { kind: 'play', cardIdx: selectedCardIdx }, { fromRect: getRectOrCenter(fromEl) });
+        };
+      }
+
+      const instantBtn = document.getElementById('btn-apply-instant');
+      if (instantBtn) {
+        instantBtn.onclick = async () => {
+          if (!isMyTurn || selectedCardIdx === null || isAnimating) return;
+          const fromEl = document.querySelector(`[data-hand-idx="${selectedCardIdx}"]`);
+          await runMoveWithAnimations(me.id, { kind: 'play', cardIdx: selectedCardIdx }, { fromRect: getRectOrCenter(fromEl) });
+        };
+      }
+
+      document.querySelectorAll('.organ-tile').forEach(tile => {
+        tile.onclick = async (e) => {
+          e.stopPropagation();
+          if (!isMyTurn || selectedCardIdx === null || isAnimating) return;
+          const card = me.hand[selectedCardIdx];
+          const ownerId = tile.dataset.ownerId;
+          const organIdx = Number(tile.dataset.organIdx);
+          const fromEl = document.querySelector(`[data-hand-idx="${selectedCardIdx}"]`);
+
+          if (card.subtype === 'transplant') {
+            if (!transplantStep) {
+              if (ownerId === me.id && !isOrganImmune(me.organs[organIdx])) {
+                transplantStep = { myOrganIdx: organIdx };
+                renderAll();
+              }
+            } else if (ownerId === me.id) {
+              transplantStep = { myOrganIdx: organIdx };
+              renderAll();
+            } else {
+              await runMoveWithAnimations(me.id, {
+                kind: 'play', cardIdx: selectedCardIdx,
+                myOrganIdx: transplantStep.myOrganIdx,
+                targetPlayerId: ownerId, targetOrganIdx: organIdx
+              }, { fromRect: getRectOrCenter(fromEl) });
+            }
+            return;
+          }
+
+          await runMoveWithAnimations(me.id, {
+            kind: 'play', cardIdx: selectedCardIdx,
+            targetPlayerId: ownerId, targetOrganIdx: organIdx
+          }, { fromRect: getRectOrCenter(fromEl) });
+        };
+      });
+
+      document.querySelectorAll('.rival-panel').forEach(panel => {
+        panel.onclick = async () => {
+          if (!isMyTurn || selectedCardIdx === null || isAnimating) return;
+          const card = me.hand[selectedCardIdx];
+          if (!isWholeRivalTargetCard(card)) return;
+          const fromEl = document.querySelector(`[data-hand-idx="${selectedCardIdx}"]`);
+          await runMoveWithAnimations(me.id, {
+            kind: 'play', cardIdx: selectedCardIdx,
+            targetPlayerId: panel.dataset.rivalId
+          }, { fromRect: getRectOrCenter(fromEl) });
+        };
+      });
+    }
+
+    // =========================================================================
+    // 16. UTILIDADES UI
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-[#061c16] border-amber-400/50 text-amber-100',
+        success: 'bg-emerald-950 border-emerald-400/60 text-emerald-200',
+        warn: 'bg-amber-950 border-amber-400/60 text-amber-200',
+        error: 'bg-rose-950 border-rose-400/60 text-rose-200'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold shadow-xl text-center transition ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('¡Copiado al portapapeles!', 'success'); }
+      catch (_) { showToast('No se pudo copiar automáticamente.', 'warn'); }
+      document.body.removeChild(ta);
+    }
+
+    async function sendReaction(emoji) {
+      spawnFloatingReaction(emoji, myPlayerName);
+      if (appMode === 'online' && currentRoomCode && isCloudReady && currentUser) {
+        try {
+          await updateDoc(getRoomDocRef(currentRoomCode), {
+            lastReaction: { id: Date.now() + '_' + myPlayerId, emoji, sender: myPlayerName }
+          });
+        } catch (_) {}
+      }
+    }
+
+    function spawnFloatingReaction(emoji, sender) {
+      const overlay = document.getElementById('reaction-overlay');
+      const el = document.createElement('div');
+      el.className = 'floating-reaction fixed bottom-28 flex flex-col items-center';
+      el.style.left = (18 + Math.random() * 64) + '%';
+      el.innerHTML = `<span class="text-4xl drop-shadow-lg">${emoji}</span><span class="text-[10px] font-bold bg-black/85 border border-amber-400/40 px-2 py-0.5 rounded-full text-amber-100 mt-1">${escapeHtml(sender)}</span>`;
+      overlay.appendChild(el);
+      setTimeout(() => el.remove(), 2300);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // =========================================================================
+    // 17. LISTENERS ESTÁTICOS E INICIO
+    // =========================================================================
+    function syncAudioControlsUI() {
+      const volPct = Math.round(jazzEngine.volume * 100);
+      document.getElementById('jazz-vol-lobby').value = volPct;
+      document.getElementById('jazz-vol-game').value = volPct;
+      document.getElementById('btn-sfx-lobby').textContent = sfxEnabled ? '🔊 SFX' : '🔇 SFX';
+      document.getElementById('btn-toggle-sound').textContent = sfxEnabled ? '🔊' : '🔇';
+      jazzEngine.updateUI();
+    }
+
+    document.getElementById('btn-jazz-lobby').onclick = () => jazzEngine.toggle();
+    document.getElementById('btn-jazz-game').onclick = () => jazzEngine.toggle();
+
+    const onVolChange = (e) => {
+      const val = Number(e.target.value) / 100;
+      jazzEngine.setVolume(val);
+      if (val > 0 && !jazzEngine.isPlaying) jazzEngine.start();
+      syncAudioControlsUI();
+    };
+    document.getElementById('jazz-vol-lobby').oninput = onVolChange;
+    document.getElementById('jazz-vol-game').oninput = onVolChange;
+
+    const toggleSfx = () => { sfxEnabled = !sfxEnabled; syncAudioControlsUI(); };
+    document.getElementById('btn-sfx-lobby').onclick = toggleSfx;
+    document.getElementById('btn-toggle-sound').onclick = toggleSfx;
+
+    document.querySelectorAll('.bot-count-btn').forEach(btn => {
+      btn.onclick = () => {
+        selectedBotCount = Number(btn.dataset.bots);
+        document.querySelectorAll('.bot-count-btn').forEach(b => {
+          const active = Number(b.dataset.bots) === selectedBotCount;
+          b.className = active
+            ? 'bot-count-btn py-2 rounded-xl border border-amber-400 bg-amber-500/20 text-sm font-bold text-amber-200 transition'
+            : 'bot-count-btn py-2 rounded-xl border border-emerald-800 bg-black/45 text-sm font-bold text-slate-300 hover:border-amber-400 transition';
+        });
+      };
+    });
+
+    document.getElementById('local-exp-evo').onchange = updateLobbyDeckCounters;
+    document.getElementById('local-exp-halloween').onchange = updateLobbyDeckCounters;
+
+    document.getElementById('btn-start-local').onclick = startLocalGame;
+    document.getElementById('btn-create-room').onclick = createOnlineRoom;
+    document.getElementById('btn-join-room').onclick = joinOnlineRoom;
+    document.getElementById('btn-leave-lobby').onclick = leaveToLobby;
+    document.getElementById('btn-exit-game').onclick = leaveToLobby;
+    document.getElementById('btn-victory-lobby').onclick = leaveToLobby;
+
+    document.getElementById('btn-copy-invite').onclick = () => {
+      if (!gameState) return;
+      const pinTxt = gameState.pin ? ` | PIN: ${gameState.pin}` : '';
+      const isWeb = window.location.protocol.startsWith('http');
+      const linkTxt = isWeb ? `\n🔗 Entra directo: ${window.location.origin}${window.location.pathname}?room=${gameState.code}` : '';
+      copyTextFallback(`🧪 ¡Únete a mi mesa VIP de BIO-LAB Virus!\nCódigo: ${gameState.code}${pinTxt}${linkTxt}`);
+    };
+    document.getElementById('hud-room-pill').onclick = () => { if (gameState?.code) copyTextFallback(gameState.code); };
+
+    document.getElementById('online-exp-evo').onchange = async (e) => {
+      if (appMode === 'online' && gameState?.hostId === myPlayerId) {
+        await updateDoc(getRoomDocRef(currentRoomCode), { expEvo: e.target.checked });
+      }
+    };
+    document.getElementById('online-exp-halloween').onchange = async (e) => {
+      if (appMode === 'online' && gameState?.hostId === myPlayerId) {
+        await updateDoc(getRoomDocRef(currentRoomCode), { expHalloween: e.target.checked });
+      }
+    };
+
+    document.getElementById('btn-fill-bots').onclick = async () => {
+      if (appMode !== 'online' || gameState?.hostId !== myPlayerId) return;
+      const botNames = ['Bot Pasteur', 'Bot Curie', 'Bot Fleming'];
+      const players = [...gameState.players];
+      let idx = 0;
+      while (players.length < 4) {
+        players.push({ id: 'bot_' + Date.now() + '_' + idx, name: botNames[idx % botNames.length], isBot: true });
+        idx++;
+      }
+      await updateDoc(getRoomDocRef(currentRoomCode), { players });
+    };
+
+    document.getElementById('btn-start-online-game').onclick = async () => {
+      if (appMode !== 'online' || gameState?.hostId !== myPlayerId) return;
+      if (gameState.players.length < 2) { showToast('Se necesitan al menos 2 jugadores (o rellena con Bots).', 'warn'); return; }
+      const started = createInitialGameState(gameState.players, gameState.expEvo, gameState.expHalloween, gameState.hostId, gameState.code, gameState.pin);
+      await setDoc(getRoomDocRef(currentRoomCode), started);
+    };
+
+    document.getElementById('btn-rematch').onclick = async () => {
+      if (!gameState) return;
+      victoryAnimPlayedForId = null;
+      resetVictorySequence();
+      if (appMode === 'local') startLocalGame();
+      else if (gameState.hostId === myPlayerId) {
+        const restarted = createInitialGameState(gameState.players, gameState.expEvo, gameState.expHalloween, gameState.hostId, gameState.code, gameState.pin);
+        await setDoc(getRoomDocRef(currentRoomCode), restarted);
+      } else {
+        showToast('Esperando a que el anfitrión inicie la revancha...', 'info');
+      }
+    };
+
+    document.getElementById('btn-toggle-discard-mode').onclick = () => {
+      if (isAnimating) return;
+      discardMode = !discardMode;
+      selectedCardIdx = null;
+      transplantStep = null;
+      discardSelectedIdxs.clear();
+      renderAll();
+    };
+
+    document.getElementById('btn-confirm-discard').onclick = async () => {
+      if (!discardMode || discardSelectedIdxs.size === 0 || isAnimating) {
+        showToast('Selecciona al menos 1 carta para botar.', 'warn');
+        return;
+      }
+      const idxs = Array.from(discardSelectedIdxs);
+      const els = idxs.map(i => document.querySelector(`[data-hand-idx="${i}"]`));
+      await runMoveWithAnimations(myPlayerId, { kind: 'discard', cardIdxs: idxs }, { discardEls: els });
+    };
+
+    document.querySelectorAll('.react-btn').forEach(btn => { btn.onclick = () => sendReaction(btn.dataset.react); });
+
+    document.getElementById('btn-close-zoom').onclick = () => document.getElementById('card-zoom-modal').classList.add('hidden');
+    document.getElementById('card-zoom-modal').onclick = (e) => {
+      if (e.target.id === 'card-zoom-modal') document.getElementById('card-zoom-modal').classList.add('hidden');
+    };
+
+    const openDeckModal = () => {
+      document.getElementById('deck-modal').classList.remove('hidden');
+      renderDeckModal();
+    };
+    document.getElementById('btn-open-deck-viewer-lobby').onclick = openDeckModal;
+    document.getElementById('btn-open-deck-viewer-game').onclick = openDeckModal;
+    document.getElementById('btn-close-deck-modal').onclick = () => document.getElementById('deck-modal').classList.add('hidden');
+
+    document.querySelectorAll('.deck-exp-tab').forEach(tab => {
+      tab.onclick = () => { modalExpFilter = tab.dataset.exp; renderDeckModal(); };
+    });
+    document.querySelectorAll('.deck-cat-tab').forEach(tab => {
+      tab.onclick = () => { modalCatFilter = tab.dataset.cat; renderDeckModal(); };
+    });
+
+    document.getElementById('btn-toggle-log').onclick = () => document.getElementById('log-drawer').classList.toggle('hidden');
+    document.getElementById('btn-close-log').onclick = () => document.getElementById('log-drawer').classList.add('hidden');
+    document.getElementById('btn-retry-cloud').onclick = () => initCloud();
+
+    window.addEventListener('load', () => {
+      updateLobbyDeckCounters();
+      syncAudioControlsUI();
+      initCloud();
+
+      // Autocompletar código si entró desde un enlace de invitación (?room=LAB-482)
+      const params = new URLSearchParams(window.location.search);
+      const invitedRoom = params.get('room');
+      if (invitedRoom) {
+        const cleanCode = invitedRoom.trim().toUpperCase();
+        const joinInput = document.getElementById('join-code-input');
+        if (joinInput) joinInput.value = cleanCode;
+        showToast(`Invitación detectada para sala ${cleanCode}. Pon tu nombre y toca "Entrar a la Sala".`, 'info');
+      }
+    });
+  </script>
+</body>
+</html>
