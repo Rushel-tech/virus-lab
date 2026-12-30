@@ -1,188 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BIO-LAB: VIRUS!</title>
-  <meta name="application-name" content="BIO-LAB: VIRUS!" />
-  <meta name="apple-mobile-web-app-title" content="BIO-LAB: VIRUS!" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#07261e" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23072a20'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='none' stroke='%23e5be53' stroke-width='4'/%3E%3Cg stroke='%23fb7185' stroke-width='6' stroke-linecap='round'%3E%3Cline x1='64' y1='18' x2='64' y2='36'/%3E%3Cline x1='64' y1='84' x2='64' y2='102'/%3E%3Cline x1='22' y1='60' x2='40' y2='60'/%3E%3Cline x1='88' y1='60' x2='106' y2='60'/%3E%3Cline x1='34' y1='30' x2='46' y2='42'/%3E%3Cline x1='82' y1='78' x2='94' y2='90'/%3E%3Cline x1='94' y1='30' x2='82' y2='42'/%3E%3Cline x1='46' y1='78' x2='34' y2='90'/%3E%3C/g%3E%3Ccircle cx='64' cy='60' r='26' fill='%23f43f5e' stroke='%23fef08a' stroke-width='3'/%3E%3Ccircle cx='55' cy='56' r='4.5' fill='%23090d16'/%3E%3Ccircle cx='73' cy='56' r='4.5' fill='%23090d16'/%3E%3Cpath d='M53 69c5 5 17 5 22 0' fill='none' stroke='%23090d16' stroke-width='3.5' stroke-linecap='round'/%3E%3Ctext x='64' y='112' text-anchor='middle' fill='%23f9e08b' font-family='Georgia,serif' font-weight='900' font-size='18'%3EVIRUS!%3C/text%3E%3C/svg%3E" />
-  <link id="app-icon-png" rel="icon" type="image/png" sizes="512x512" />
-  <link id="app-apple-icon" rel="apple-touch-icon" sizes="512x512" />
-  <link id="app-manifest" rel="manifest" />
-  <script>
-    // Genera dinámicamente el ícono PNG 512x512 y el Manifest de App móvil para Android/iOS
-    (function setupAppIconAndManifest() {
-      try {
-        const size = 512;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        // Fondo tapete verde esmeralda VIP
-        const bg = ctx.createRadialGradient(256, 210, 30, 256, 256, 360);
-        bg.addColorStop(0, '#135c47');
-        bg.addColorStop(0.55, '#072a20');
-        bg.addColorStop(1, '#020e0b');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, size, size);
-
-        // Aura dorada y carmesí detrás del emblema
-        const glow = ctx.createRadialGradient(256, 224, 18, 256, 224, 185);
-        glow.addColorStop(0, 'rgba(245, 208, 97, 0.36)');
-        glow.addColorStop(0.6, 'rgba(244, 63, 94, 0.14)');
-        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, size, size);
-
-        const drawRoundedRect = (x, y, w, h, r) => {
-          ctx.beginPath();
-          ctx.moveTo(x + r, y);
-          ctx.lineTo(x + w - r, y);
-          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-          ctx.lineTo(x + w, y + h - r);
-          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-          ctx.lineTo(x + r, y + h);
-          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-          ctx.lineTo(x, y + r);
-          ctx.quadraticCurveTo(x, y, x + r, y);
-          ctx.closePath();
-        };
-
-        const goldGrad = ctx.createLinearGradient(0, 0, 512, 512);
-        goldGrad.addColorStop(0, '#fff3c4');
-        goldGrad.addColorStop(0.45, '#e5be53');
-        goldGrad.addColorStop(1, '#b58622');
-
-        // Doble marco dorado VIP
-        drawRoundedRect(26, 26, 460, 460, 82);
-        ctx.strokeStyle = goldGrad;
-        ctx.lineWidth = 10;
-        ctx.stroke();
-
-        drawRoundedRect(44, 44, 424, 424, 68);
-        ctx.strokeStyle = 'rgba(249, 224, 139, 0.35)';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([12, 10]);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Virus principal
-        const cx = 256, cy = 224;
-        const spikes = 10;
-        for (let i = 0; i < spikes; i++) {
-          const ang = (Math.PI * 2 * i) / spikes - Math.PI / 2;
-          const x1 = cx + Math.cos(ang) * 76;
-          const y1 = cy + Math.sin(ang) * 76;
-          const x2 = cx + Math.cos(ang) * 124;
-          const y2 = cy + Math.sin(ang) * 124;
-
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.strokeStyle = '#fb7185';
-          ctx.lineWidth = 18;
-          ctx.lineCap = 'round';
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(x2, y2, 15, 0, Math.PI * 2);
-          ctx.fillStyle = i % 2 === 0 ? '#f5d061' : '#fda4af';
-          ctx.fill();
-          ctx.lineWidth = 4;
-          ctx.strokeStyle = '#4c0519';
-          ctx.stroke();
-        }
-
-        const vGrad = ctx.createRadialGradient(cx - 26, cy - 28, 12, cx, cy, 94);
-        vGrad.addColorStop(0, '#fda4af');
-        vGrad.addColorStop(0.45, '#f43f5e');
-        vGrad.addColorStop(1, '#881337');
-        ctx.beginPath();
-        ctx.arc(cx, cy, 88, 0, Math.PI * 2);
-        ctx.fillStyle = vGrad;
-        ctx.fill();
-        ctx.lineWidth = 7;
-        ctx.strokeStyle = '#fef08a';
-        ctx.stroke();
-
-        // Ojos y sonrisa del virus
-        ctx.fillStyle = '#090d16';
-        ctx.beginPath();
-        ctx.arc(cx - 28, cy - 12, 14, 0, Math.PI * 2);
-        ctx.arc(cx + 28, cy - 12, 14, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(cx - 32, cy - 16, 5, 0, Math.PI * 2);
-        ctx.arc(cx + 24, cy - 16, 5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(cx, cy + 16, 30, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.strokeStyle = '#090d16';
-        ctx.lineWidth = 10;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-
-        // Píldora médica en esquina superior derecha
-        ctx.save();
-        ctx.translate(362, 124);
-        ctx.rotate(-Math.PI / 5);
-        drawRoundedRect(-36, -18, 72, 36, 18);
-        ctx.fillStyle = '#34d399';
-        ctx.fill();
-        ctx.save();
-        drawRoundedRect(-36, -18, 72, 36, 18);
-        ctx.clip();
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(0, -20, 40, 40);
-        ctx.restore();
-        drawRoundedRect(-36, -18, 72, 36, 18);
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = '#ffffff';
-        ctx.stroke();
-        ctx.restore();
-
-        // Título dorado inferior
-        ctx.font = '900 76px Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
-        ctx.shadowBlur = 14;
-        ctx.fillStyle = goldGrad;
-        ctx.fillText('VIRUS!', 256, 414);
-
-        const pngDataUrl = canvas.toDataURL('image/png');
-        const pngIcon = document.getElementById('app-icon-png');
-        const appleIcon = document.getElementById('app-apple-icon');
-        if (pngIcon) pngIcon.href = pngDataUrl;
-        if (appleIcon) appleIcon.href = pngDataUrl;
-
-        const manifestObj = {
-          name: 'BIO-LAB: VIRUS!',
-          short_name: 'BIO-LAB: VIRUS!',
-          start_url: './',
-          display: 'standalone',
-          background_color: '#03110e',
-          theme_color: '#07261e',
-          icons: [
-            { src: pngDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
-        };
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestEl = document.getElementById('app-manifest');
-        if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
-      } catch (_) {}
-    })();
-  </script>
+  <title>BIO-LAB: VIRUS! · Casino VIP Lounge Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1789,4 +1611,55 @@
       { qty: 4, exp: 'base', cat: 'virus', type: 'virus', color: 'yellow', name: 'Virus Amarillo Nv.1', desc: 'Infecta Hueso libre, destruye vacuna o extirpa si ya tiene virus.' },
       { qty: 1, exp: 'base', cat: 'virus', type: 'virus', color: 'multi',  name: 'Virus Comodín Nv.1',  desc: 'Infecta cualquier órgano o quita vacuna (curable por cualquier medicina).' },
 
-      { qty: 3, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi
+      { qty: 3, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'transplant',    name: 'Trasplante',        desc: 'Intercambia 1 órgano no inmune por otro entre 2 jugadores cualesquiera.' },
+      { qty: 3, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'thief',         name: 'Ladrón de Órganos', desc: 'Roba 1 órgano no inmune de otro jugador y añádelo a tu cuerpo.' },
+      { qty: 2, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'contagion',     name: 'Contagio',          desc: 'Traslada tus virus a órganos libres (sin vacuna ni virus) de rivales.' },
+      { qty: 1, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'latex',         name: 'Guante de Látex',   desc: 'Todos los demás descartan su mano y pierden su próximo turno para robar.' },
+      { qty: 1, exp: 'base', cat: 'treatment', type: 'treatment', color: 'multi', subtype: 'medical_error', name: 'Error Médico',      desc: 'Intercambia todo tu cuerpo completo (incluso inmunizados) con otro jugador.' },
+
+      // ==================== EVOLUCIÓN 2 (33 CARTAS) ====================
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'blue',   name: 'Cerebro Azul',   desc: 'Colócalo en tu cuerpo. Reúne 4 órganos sanos distintos para ganar.' },
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'green',  name: 'Estómago Verde', desc: 'Colócalo en tu cuerpo. Reúne 4 órganos sanos distintos para ganar.' },
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'red',    name: 'Corazón Rojo',   desc: 'Colócalo en tu cuerpo. Reúne 4 órganos sanos distintos para ganar.' },
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'yellow', name: 'Hueso Amarillo', desc: 'Colócalo en tu cuerpo. Reúne 4 órganos sanos distintos para ganar.' },
+      { qty: 1, exp: 'evo', cat: 'organ', type: 'organ', color: 'bionic', name: 'Órgano Biónico', desc: 'Ningún virus puede infectarlo ni acepta medicinas. Sí afectan tratamientos.' },
+
+      { qty: 1, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'blue',   name: 'Med. Exp. Azul Nv.2',     desc: 'Cura virus Nv.1/Nv.2 o superinmuniza directo un Cerebro.' },
+      { qty: 1, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'red',    name: 'Med. Exp. Roja Nv.2',     desc: 'Cura virus Nv.1/Nv.2 o superinmuniza directo un Corazón.' },
+      { qty: 1, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'green',  name: 'Med. Exp. Verde Nv.2',    desc: 'Cura virus Nv.1/Nv.2 o superinmuniza directo un Estómago.' },
+      { qty: 1, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'yellow', name: 'Med. Exp. Amarilla Nv.2', desc: 'Cura virus Nv.1/Nv.2 o superinmuniza directo un Hueso.' },
+      { qty: 3, exp: 'evo', cat: 'medicine', type: 'exp_medicine', color: 'multi',  name: 'Med. Exp. Comodín Nv.2',  desc: 'Cura cualquier virus Nv.1/Nv.2 o superinmuniza cualquier órgano.' },
+
+      { qty: 2, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'blue',   name: 'Virus Evo. Azul Nv.2',     desc: 'Resistente: solo curable con Med. Nv.2 o Cuarentena. Quita vacuna o extirpa.' },
+      { qty: 2, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'red',    name: 'Virus Evo. Rojo Nv.2',     desc: 'Resistente: solo curable con Med. Nv.2 o Cuarentena. Quita vacuna o extirpa.' },
+      { qty: 2, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'green',  name: 'Virus Evo. Verde Nv.2',    desc: 'Resistente: solo curable con Med. Nv.2 o Cuarentena. Quita vacuna o extirpa.' },
+      { qty: 2, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'yellow', name: 'Virus Evo. Amarillo Nv.2', desc: 'Resistente: solo curable con Med. Nv.2 o Cuarentena. Quita vacuna o extirpa.' },
+      { qty: 1, exp: 'evo', cat: 'virus', type: 'evolved_virus', color: 'multi',  name: 'Virus Evo. Comodín Nv.2',  desc: 'Multicolor Nv.2: infecta cualquier órgano (solo curable con Med. Nv.2).' },
+
+      { qty: 2, exp: 'evo', cat: 'treatment', type: 'treatment', color: 'bionic', subtype: 'overtime',       name: 'Horas Extra',         desc: 'Juega las otras 2 cartas de tu mano. Al final del turno robas hasta 3.' },
+      { qty: 2, exp: 'evo', cat: 'treatment', type: 'treatment', color: 'bionic', subtype: 'second_opinion', name: 'Segunda Opinión',     desc: 'Cambia tu mano con otro jugador y juega 1 carta recibida (él queda con 2).' },
+      { qty: 4, exp: 'evo', cat: 'treatment', type: 'treatment', color: 'bionic', subtype: 'suit',           name: 'Traje de Protección', desc: 'Reacción en turno rival: evita el ataque y lo obliga a cambiar de objetivo.' },
+      { qty: 4, exp: 'evo', cat: 'treatment', type: 'treatment', color: 'bionic', subtype: 'quarantine',     name: 'Cuarentena',          desc: 'Cura 1 virus Nv.1/Nv.2 y lo retira fuera de la partida (Zona Cuarentena).' },
+
+      // ==================== HALLOWEEN OFICIAL (12 CARTAS EXACTAS) ====================
+      { qty: 1, exp: 'halloween', cat: 'organ',     type: 'organ',     color: 'orange', subtype: 'mutant_organ',      name: 'Órgano Mutante',       desc: 'Reemplaza 1 órgano tuyo por este órgano naranja (solo afectan comodines y tratamientos).' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween', color: 'multi',  subtype: 'trick_treat',       name: 'Truco o Trato',        desc: 'Impide ganar al rival hasta que cure, vacune o inmunice un órgano de otro jugador.' },
+      { qty: 2, exp: 'halloween', cat: 'halloween', type: 'halloween', color: 'multi',  subtype: 'alien_transplant',  name: 'Trasplante Alienígena',desc: 'Intercambia 1 órgano entre 2 jugadores cualesquiera (incluso inmunizados).' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween', color: 'multi',  subtype: 'apparition',        name: 'Aparición',            desc: 'Cambia esta carta por la última del descarte. Puedes jugarla o quedártela.' },
+      { qty: 2, exp: 'halloween', cat: 'halloween', type: 'halloween', color: 'multi',  subtype: 'failed_experiment', name: 'Experimento Fallido',  desc: 'Sobre órgano infectado o vacunado: elige curar/extirpar o quitar vacuna/inmunizar.' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween', color: 'multi',  subtype: 'body_swap',         name: 'Cambio de Cuerpos',    desc: 'Elige sentido horario o antihorario: todos pasan su cuerpo completo al de al lado.' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween', color: 'red',    subtype: 'thief_red',         name: 'Vampira (Ladrón Rojo)',desc: 'Roba un Corazón rojo de otro jugador (incluso inmunizado).' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween', color: 'yellow', subtype: 'thief_yellow',      name: 'Hombre Lobo (Hueso)',  desc: 'Roba un Hueso amarillo de otro jugador (incluso inmunizado).' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween', color: 'green',  subtype: 'thief_green',       name: 'Jack (Estómago)',      desc: 'Roba un Estómago verde de otro jugador (incluso inmunizado).' },
+      { qty: 1, exp: 'halloween', cat: 'halloween', type: 'halloween', color: 'blue',   subtype: 'thief_blue',        name: 'Zombie (Cerebro)',     desc: 'Roba un Cerebro azul de otro jugador (incluso inmunizado).' }
+    ];
+
+    let cardUidCounter = 1;
+    function buildDeck(expEvo, expHalloween) {
+      const deck = [];
+      DECK_BLUEPRINT.forEach(item => {
+        if (item.exp === 'evo' && !expEvo) return;
+        if (item.exp === 'halloween' && !expHalloween) return;
+        for (let i = 0; i < item.qty; i++) {
+          deck.push({
+            id: 'c_' + (cardUidCounter++) + '_' + Math.random().toString(36).slice(
